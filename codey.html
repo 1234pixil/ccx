@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Codey, the CCX bot</title>
+<meta name="claude:search" content="A page about Codey, the Discord bot of Code Creators X. Visitors press a command to see an example reply and read what the bot does: moderation, coding help, games, levels and critters. Warm orange with Codey's glowing star picture. A Discord bot landing page.">
+<meta name="description" content="A page about Codey, the Discord bot of Code Creators X. Visitors press a command to see an example reply and read what the bot does: moderation, coding help, games, levels and critters. Warm orange with Codey's glowing star picture. A Discord bot landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<style>
+header{background:#ffb01f;color:#2e1400}.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px 56px;align-items:end;padding:12px max(20px,calc((100vw - 1200px)/2),4vw) 0}.top>div{padding:12px 0 56px;display:grid;gap:16px;align-self:center}.top h1{font-size:clamp(44px,7vw,80px)}.top p{font-size:20px;font-weight:700}.top .pfp{align-self:center;justify-self:center;padding-bottom:48px}.top .pfp img{width:260px;max-width:100%;border-radius:50%;display:block;background:#000}
+header nav.main a{color:#2e1400}
+@media(max-width:680px){.top{grid-template-columns:1fr}.top>div{padding-bottom:0}.top .pfp img{width:190px}}
+#chat{background:var(--blue);display:grid;gap:22px}.cm{display:flex;flex-wrap:wrap;gap:10px}.cm button{min-height:46px;border:0;border-radius:12px;padding:6px 18px;font:800 17px ui-monospace,Menlo,Consolas,monospace;background:#0b1c86;color:#fff;cursor:pointer}.cm button[aria-pressed=true]{background:var(--or);color:#1d0d00}
+.win{background:#0a1038;border-radius:22px;padding:24px;display:grid;gap:18px;min-height:230px;align-content:start}.ms{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px}.ms>i{width:52px;height:52px;border-radius:50%;background:#ff2f86;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif}.ms>img{width:52px;height:52px;border-radius:50%;background:#000}.ms pre{margin:4px 0 0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.num{background:var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.num b{display:block;font:800 clamp(44px,6.5vw,76px)/1 "Baloo 2",sans-serif;color:var(--or)}@media(max-width:680px){.num{grid-template-columns:1fr 1fr}}
+#jobs{background:#0b1c86;display:grid;gap:26px}#jobs dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}#jobs dt{font:800 26px "Baloo 2",sans-serif}#jobs dd{margin:4px 0 0;color:var(--soft)}@media(max-width:680px){#jobs dl{grid-template-columns:1fr}}
+</style>
+<header><nav class="main" aria-label="Main"><a href="index.html" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="codewars/index.html">Code Wars</a><a href="lab.html">Code Lab</a><a href="codey.html" aria-current=page>Codey</a><a href="index.html#join">Join</a></nav><div class="top"><div><h1>Meet Codey</h1><p>The CCX bot, made by The Void Adventurer. It keeps chat safe, plays games with you and helps when your code breaks.</p><a class="btn" style="justify-self:start;background:#1231a8;color:#fff;box-shadow:0 6px 0 #07135a" href="index.html#join">Meet Codey in the server</a><a class="btn" id="add" style="justify-self:start;background:#fff;color:#1231a8;box-shadow:0 6px 0 #a35c00" hidden>Add Codey to your server</a></div><picture class="pfp"><source srcset="img/codey-pfp.png" media="(prefers-reduced-motion:reduce)"><img src="img/codey-pfp.webp" alt="Codey's profile picture, a glowing star in a rainbow hexagon"></picture></div></header>
+<section class="band" id="chat"><h2>Try a command</h2><p>These are a few examples. Want to use every command for real? Open the practice server: it runs Codey's own code, right in your browser.</p><a class="btn" style="justify-self:start" href="codey-test.html">Open the practice server</a><div class="cm" id="cm"></div><div class="win" id="win" aria-live="polite"></div></section>
+<section class="band num"><div><b>208</b>solo mini-games</div><div><b>118</b>critters to know</div><div><b>8</b>multiplayer games</div><div><b>688</b>languages and tools it knows by name</div></section>
+<section class="band" id="jobs"><h2>What Codey does all day</h2><dl>
+<div><dt>Keeps chat safe</dt><dd>Catches scams, spam, dodgy links and bullying. If someone posts a secret key by accident, Codey removes it and tells them how to change it.</dd></div>
+<div><dt>Helps you code</dt><dd>Writes, explains, debugs and reviews code with /code, and can send a whole project back as a zip.</dd></div>
+<div><dt>Runs the games</dt><dd>Trivia, a daily Wordle, hangman, tic-tac-toe and an arcade with games to play with friends.</dd></div>
+<div><dt>Tracks your level</dt><dd>You earn XP by chatting and coins by playing. Check yours with /rank and /balance.</dd></div>
+<div><dt>Hides critters</dt><dd>Creatures appear while people chat. Type the name to catch one, then level it up, trade it or duel with it.</dd></div>
+<div><dt>Welcomes everyone</dt><dd>Greets new members and points them to the rules and roles.</dd></div></dl></section>
+<footer class="band"><b>We code. We create. We build. We rise.</b><span>Website and projects by the CCX Team. Code Creators X is not run by Discord. For ages 13 and over.</span><span><a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy policy</a></span></footer>
+<script src="projects.js"></script>
+<script src="site.js"></script>
+<script>{
+const $=i=>document.getElementById(i);if(BOTS[0].invite){$('add').href=BOTS[0].invite;$('add').hidden=false}
+const R={'/trivia play':'Topic: coding\nWhat does CSS stand for?\n\nA. Cascading Style Sheets\nB. Computer Style System\nC. Creative Site Styles','/wordle play':'🟩⬛🟩⬛⬛  CRANE\n🟩🟩🟩⬛⬛  CLASH\n\n4 guesses left. Need a hint? It costs 50 coins.','/code run':'Mode: debug\n\nYour loop never ends because i never changes.\nAdd i++ at the end of the loop and it will stop.','/rank':'Level 7\n🟧🟧🟧🟧🟧🟧⬛⬛⬛⬛\n\nKeep chatting to reach level 8.','/hangman':'J _ V _ S C R _ P T\n\n5 lives left. Anyone can guess a letter.','/8ball':'Will my code work first time?\n\nDon\'t count on it.'};
+const pick=k=>{[...$('cm').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==k));$('win').innerHTML='<div class="ms"><i>Y</i><div><b>You</b><pre></pre></div></div><div class="ms bot"><img src="img/codey-pfp.png" alt=""><div><b>Codey</b><pre></pre></div></div>';const p=$('win').querySelectorAll('pre');p[0].textContent=k;p[1].textContent=R[k]};
+$('cm').innerHTML=Object.keys(R).map(k=>`<button>${k}</button>`).join('');$('cm').onclick=e=>R[e.target.textContent]&&pick(e.target.textContent);pick('/trivia play');
+}</script></body></html>
