@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CCX projects</title>
+<meta name="claude:search" content="A gallery of games, coding tools and a Discord bot made in Code Creators X. Visitors search, filter by type, pick one at random and play in the browser. Bright cards with a picture of each game on deep blue. A project showcase or portfolio.">
+<meta name="description" content="A gallery of games, coding tools and a Discord bot made in Code Creators X. Visitors search, filter by type, pick one at random and play in the browser. Bright cards with a picture of each game on deep blue. A project showcase or portfolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<style>
+header{background:linear-gradient(#0f9a3a,#27c04d);color:#fff}header h1{text-shadow:0 5px 0 #04471a}header .pagehead p{color:#fff;font-weight:700}
+.find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px}.find input{flex:1 1 240px;min-height:52px;border:2px solid #4a59b8;border-radius:14px;background:var(--deep);color:#fff;padding:8px 18px;font:700 17px Nunito,sans-serif}
+.find button{min-height:52px;border:0;border-radius:14px;padding:8px 20px;font:800 17px Nunito,sans-serif;background:#26306e;color:#fff;cursor:pointer}.find button[aria-pressed=true]{background:#fff;color:#050823}.find #rnd{background:var(--or);color:#1d0d00}
+#none{font-size:20px;font-weight:700}
+</style>
+<header><nav class="main" aria-label="Main"><a href="index.html" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a href="index.html">Home</a><a href="projects.html" aria-current=page>Projects</a><a href="codewars/index.html">Code Wars</a><a href="lab.html">Code Lab</a><a href="codey.html">Codey</a><a href="index.html#join">Join</a></nav><div class="pagehead"><h1>Made in CCX</h1><p>Games, tools and bots, built by the CCX Team. Code Wars is by Galibriix, and Codey is by The Void Adventurer. Pick one and open it right in your browser.</p></div></header>
+<main class="band"><div class="find"><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"><button data-k="" aria-pressed="true">All</button><button data-k="Game" aria-pressed="false">Games</button><button data-k="Tool" aria-pressed="false">Tools</button><button data-k="Bot" aria-pressed="false">Bots</button><button id="rnd">Surprise me</button></div>
+<div class="tiles" id="g"></div><p id="none" hidden>Nothing matches that. Try another word.</p></main>
+<footer class="band"><b>We code. We create. We build. We rise.</b><span>Website and projects by the CCX Team. Code Creators X is not run by Discord. For ages 13 and over.</span><span><a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy policy</a></span></footer>
+<script src="projects.js"></script>
+<script src="site.js"></script>
+<script>{
+const $=i=>document.getElementById(i),B=[...document.querySelectorAll('[data-k]')];let k='';
+const show=()=>{const q=$('q').value.trim().toLowerCase(),L=PROJECTS.filter(p=>(!k||p.k==k)&&(p.n+' '+p.d).toLowerCase().includes(q));
+ $('g').innerHTML=L.map((p,i)=>`<a class="tile" href="${link(p)}">${p.img?`<img src="${p.img}" alt="" loading="lazy">`:`<div class="pic" aria-hidden="true" style="background:${['#7a35ea','#ff2f86','#1231a8','#0f7a33','#c74a00'][i%5]}"><span>&lt;${p.n.split(' ')[0].toLowerCase()}/&gt;</span></div>`}<div class="t"><span class="k ${p.k}">${p.k}</span><h3>${p.n}</h3><p>${p.d}</p></div></a>`).join('');$('none').hidden=L.length>0};
+B.forEach(b=>b.onclick=()=>{k=b.dataset.k;B.forEach(x=>x.setAttribute('aria-pressed',x==b));show()});
+$('q').oninput=show;$('rnd').onclick=()=>{const G=PROJECTS.filter(p=>p.k=='Game');location.href=link(G[Math.random()*G.length|0])};show();
+}</script></body></html>
