@@ -1,46 +1,37 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Code Creators X</title>
-<meta name="claude:search" content="Home page for Code Creators X (CCX), a Discord server for people who code, game, chat and build. Visitors see what the server is about, restyle a spaceship by editing live CSS, see who to ask for help and find out how to join. Bright blue and orange with an illustrated desk, laptop, mug and coding books. A community landing page.">
+<meta name="claude:search" content="Home page for Code Creators X (CCX), a Discord server for people who code, game, chat and build. Visitors play games made in CCX, take on a daily coding challenge, restyle a spaceship with live CSS, see who to ask for help and join. Bright blue and orange with an illustrated desk, laptop and coding books. A community landing page.">
+<meta name="description" content="Home page for Code Creators X (CCX), a Discord server for people who code, game, chat and build. Visitors play games made in CCX, take on a daily coding challenge, restyle a spaceship with live CSS, see who to ask for help and join. Bright blue and orange with an illustrated desk, laptop and coding books. A community landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
-<style>
-:root{color-scheme:dark;--blue:#1d3fe0;--deep:#0a1038;--ink:#050823;--or:#ff9a0a;--white:#fff;--soft:#d5dcff}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--ink);color:var(--white);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4.6vw,48px)}h3{font-size:28px}p{margin:0;max-width:60ch}
-.band{padding:clamp(48px,7vw,88px) max(20px,calc((100vw - 1200px)/2),4vw)}
-[hidden]{display:none!important}a{color:inherit}:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;min-height:54px;padding:8px 28px;border-radius:14px;background:var(--or);color:#1d0d00;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 6px 0 #b84a00}
-.btn:hover{background:#ffb13d}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b84a00}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
+<link rel="stylesheet" href="site.css">
+</head><body>
 
 <style>
 .hero{background:linear-gradient(#1531c4,#2f62ff);overflow:hidden;position:relative}
-nav{display:flex;align-items:center;gap:6px 22px;padding:14px max(20px,calc((100vw - 1200px)/2),4vw);font-weight:800}
-nav img{width:56px;height:56px;border-radius:50%;display:block}
-nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}nav a:hover{text-decoration:underline}
-nav a:first-child{margin-right:auto}
 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:end;padding:0 max(20px,calc((100vw - 1200px)/2),4vw);position:relative;z-index:1}
 .say{align-self:center;padding:24px 0 110px;display:grid;gap:20px;justify-items:start}
 h1{font-size:clamp(44px,6vw,76px);text-shadow:0 5px 0 #0b1c86}
 .say p{font-size:19px}.live{font-weight:800}.live small{display:block;font:500 14px Nunito,sans-serif;color:var(--soft)}
+.go2{display:flex;flex-wrap:wrap;gap:16px}.btn.alt{background:#fff;color:#1231a8;box-shadow:0 6px 0 #0b1c86}.btn.alt:hover{background:#dfe6ff}
 .scene{width:100%;display:block;margin-bottom:-2px}
+.steam{animation:st 3.5s ease-in-out infinite alternate;transform-origin:105px 340px}@keyframes st{from{transform:translateY(4px) skewX(-4deg)}to{transform:translateY(-8px) skewX(5deg)}}
+.tw{animation:tw 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes tw{to{transform:scale(.55) rotate(40deg)}}
+#lines path{stroke-dasharray:140;animation:ty .5s ease-out backwards}@keyframes ty{from{stroke-dashoffset:140;opacity:0}}
 .desk{position:absolute;inset:auto 0 0;height:84px;background:linear-gradient(#ffa21f 0 12px,#e86a00 12px)}
-@media(max-width:680px){.top{grid-template-columns:1fr;gap:0}.say{padding:12px 0 20px}nav a.x{display:none}}
+@media(max-width:680px){.top{grid-template-columns:1fr;gap:0}.say{padding:12px 0 20px}}
 </style>
 <header class="hero">
-<nav aria-label="Main"><a href="#top" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a class="x" href="#about">About</a><a class="x" href="#try">Try some code</a><a class="x" href="#team">Team</a><a href="#join">Join</a></nav>
+<nav class="main" aria-label="Main"><a href="index.html" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a href="index.html" aria-current=page>Home</a><a href="projects.html">Projects</a><a href="codewars/index.html">Code Wars</a><a href="lab.html">Code Lab</a><a href="codey.html">Codey</a><a href="index.html#join">Join</a></nav>
 <div class="desk"></div>
 <div class="top" id="top">
-<div class="say"><h1>Code Creators X</h1><p>A Discord server for people who code, game, chat and build things together.</p><a class="btn join" href="#join">Join the server</a><p class="live">73 members, 19 online<small>Counted on 28 December 2026</small></p></div>
+<div class="say"><h1>Code Creators X</h1><p>A Discord server for people who code, game, chat and build things together.</p><div class="go2"><a class="btn join" href="#join">Join the server</a><a class="btn alt" href="projects.html">See what we made</a></div><p class="live">73 members, 19 online<small>Counted on 28 December 2026</small></p></div>
 <svg class="scene" viewBox="0 0 700 520" role="img" aria-label="A desk with a laptop showing code, a steaming mug and a stack of HTML, CSS and JS books">
 <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#141c5c"/><stop offset="1" stop-color="#090d33"/></linearGradient><linearGradient id="m" x2="0" y2="1"><stop stop-color="#eef1ff"/><stop offset="1" stop-color="#a9b4ea"/></linearGradient></defs>
 <circle cx="370" cy="250" r="235" fill="#4b7bff" opacity=".55"/><circle cx="370" cy="250" r="170" fill="#7ba0ff" opacity=".45"/>
-<g fill="#ffc531"><path d="M318 48l-22-38 24-8 18 40zM356 38l2-38h26l-8 40zM400 46l24-36 20 14-26 32z"/><path d="M92 120l7 19 19 7-19 7-7 19-7-19-19-7 19-7zM626 90l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g>
+<g fill="#ffc531"><path d="M318 48l-22-38 24-8 18 40zM356 38l2-38h26l-8 40zM400 46l24-36 20 14-26 32z"/><path class="tw" d="M92 120l7 19 19 7-19 7-7 19-7-19-19-7 19-7z"/><path class="tw" d="M626 90l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g>
 <path d="M20 470h670l-40 26H70z" fill="#a84300" opacity=".55"/>
 <!-- laptop -->
 <path d="M176 82h372q16 0 16 16v262H160V98q0-16 16-16z" fill="url(#m)"/><path d="M548 82q16 0 16 16v262h-14V82z" fill="#8792d0"/>
@@ -51,7 +42,7 @@ h1{font-size:clamp(44px,6vw,76px);text-shadow:0 5px 0 #0b1c86}
 <!-- mug -->
 <path d="M52 386q-48-4-46 38t56 34" fill="none" stroke="#0d2391" stroke-width="17"/><path d="M42 356h126v104q0 28-28 28H70q-28 0-28-28z" fill="#0f2cb8"/><path d="M42 356h40v132H70q-28 0-28-28z" fill="#2c52f0"/><ellipse cx="105" cy="356" rx="63" ry="15" fill="#5f83ff"/><ellipse cx="105" cy="358" rx="52" ry="10" fill="#4a1d08"/>
 <path d="M90 408l-20 17 20 17M124 408l20 17-20 17M113 402l-12 46" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M88 332q-22-26 0-48t2-46M122 330q20-22 2-42t4-40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+<path class="steam" d="M88 332q-22-26 0-48t2-46M122 330q20-22 2-42t4-40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
 <!-- books -->
 <g font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" fill="#fff"><path d="M536 440h154v50H536q-14-25 0-50z" fill="#168a3a"/><path d="M664 446h26v38h-26z" fill="#fff3d6"/><text x="556" y="476">JS</text><path d="M524 388h152v52H524q-14-26 0-52z" fill="#ef4d12"/><path d="M650 394h26v40h-26z" fill="#fff3d6"/><text x="544" y="425">CSS</text><path d="M540 336h150v52H540q-14-26 0-52z" fill="#1231a8"/><path d="M664 342h26v40h-26z" fill="#fff3d6"/><text x="556" y="373">HTML</text></g>
 </svg></div></header>
@@ -72,6 +63,40 @@ h1{font-size:clamp(44px,6vw,76px);text-shadow:0 5px 0 #0b1c86}
 </div></section>
 
 <style>
+#made{background:#0b1c86;display:grid;gap:28px}
+.mos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mos a{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/10;text-decoration:none;display:block}
+.mos a:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.mos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.mos a:hover img{transform:scale(1.07)}
+.mos b{position:absolute;inset:auto 0 0;padding:10px 16px;background:#050823e0;font:800 20px/1.2 "Baloo 2",sans-serif}.mos a:first-child b{font-size:32px;padding:16px 22px}.mos small{display:block;font:500 16px/1.4 Nunito,sans-serif;color:var(--soft)}
+@media(max-width:820px){.mos{grid-template-columns:repeat(2,minmax(0,1fr))}.mos a:first-child{grid-row:auto;aspect-ratio:16/10}.mos b{font-size:16px;padding:8px 12px}.mos a:first-child b{font-size:24px}}
+</style>
+<section class="band" id="made"><h2>Made in CCX. Play them now</h2><div class="mos" id="mos"></div><a class="btn" style="justify-self:start" href="projects.html" id="allp">See every project</a></section>
+
+<style>
+#wars{background:#ff2f86;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+#wars p{font-size:19px;margin:14px 0 24px}#wars .btn{background:#050823;color:#fff;box-shadow:0 6px 0 #8c0c45}#wars .btn:hover{background:#1c2470}
+.day{background:#050823;border-radius:22px;padding:28px;display:grid;gap:12px;justify-items:start}.day .lv{border-radius:8px;padding:2px 12px;font-weight:800;color:#050823}
+.day h3{font-size:clamp(30px,4vw,42px)}#wars .day p{margin:0}.day .btn{background:var(--or)!important;color:#1d0d00!important;box-shadow:0 6px 0 #b84a00!important}
+#rank{font-weight:800;font-size:17px;width:100%}.bar{height:14px;border-radius:8px;background:#26306e;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--or)}
+@media(max-width:760px){#wars{grid-template-columns:1fr}}
+</style>
+<section class="band" id="wars"><div><h2>Think you can code? Prove it</h2><p>CCX Code Wars, made by Galibriix, has 12 challenges in HTML, CSS and JavaScript. Write your answer, send it to the checks and earn XP on the way from Code Recruit to CCX Grandmaster.</p><a class="btn" href="codewars/index.html">Enter Code Wars</a></div>
+<div class="day"><b>Today's challenge</b><h3 id="dn"></h3><span class="lv" id="dl"></span><p id="dd"></p><a class="btn" id="dg" href="codewars/index.html">Take it on</a><div id="rank"></div></div></section>
+
+<style>
+#cod{background:#ffb01f;color:#2e1400;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 56px;align-items:center}
+#cod .pfp img{width:100%;max-width:240px;border-radius:50%;display:block;background:#000}#cod p{font-size:19px;margin:14px 0 24px}#cod .btn{background:#1231a8;color:#fff;box-shadow:0 6px 0 #07135a}
+@media(max-width:680px){#cod{grid-template-columns:1fr}#cod .pfp img{max-width:170px}}
+</style>
+<section class="band" id="cod"><picture class="pfp"><source srcset="img/codey-pfp.png" media="(prefers-reduced-motion:reduce)"><img src="img/codey-pfp.webp" alt="Codey's profile picture, a glowing star in a rainbow hexagon"></picture><div><h2>Say hi to Codey</h2><p>Codey is the CCX bot, made by The Void Adventurer. It keeps chat safe, runs trivia, Wordle and critter hunts, tracks your level and helps when your code won't run.</p><a class="btn" href="codey-test.html">Test Codey now</a> &nbsp; <a href="codey.html" style="font-weight:800;display:inline-block;padding:14px 0">See what Codey can do</a></div></section>
+<style>
+#bots{background:#27c04d;color:#03250d;display:grid;gap:26px}#blist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+#blist article{background:#04471a;color:#fff;border-radius:22px;padding:26px;display:grid;gap:12px;justify-items:start;align-content:space-between}
+</style>
+<section class="band" id="bots" hidden><h2>Add our bots to your server</h2><div id="blist"></div></section>
+
+<style>
 #try{background:#7a35ea;display:grid;gap:24px}
 .lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:22px;overflow:hidden;background:var(--deep)}
 .ed{padding:22px;display:grid;gap:12px;align-content:start}
@@ -81,7 +106,7 @@ label{font-weight:800}textarea{width:100%;height:216px;resize:vertical;border:2p
 #ship{width:150px;color:#ff9a0a;transition:all .4s}#ship svg{width:100%;display:block}
 @media(max-width:680px){.lab{grid-template-columns:1fr}.sky{order:-1;min-height:260px}}
 </style>
-<section class="band" id="try"><h2>Fly this ship with CSS</h2><p>Change a number or a colour and watch what happens. That's real CSS, running as you type.</p>
+<section class="band" id="try"><h2>Fly this ship with CSS</h2><p>Change a number or a colour and watch what happens. That's real CSS, running as you type. Want more room? <a href="lab.html">Open the Code Lab</a>.</p>
 <div class="lab"><div class="ed"><label for="css">Styles for the ship</label><textarea id="css" spellcheck="false" autocapitalize="off" autocomplete="off">color: orange;
 width: 150px;
 transform: rotate(20deg);</textarea><div class="pre" id="pre"></div></div>
@@ -101,23 +126,42 @@ transform: rotate(20deg);</textarea><div class="pre" id="pre"></div></div>
 #join img{width:100%;border-radius:50%;display:block}
 #join ol{margin:22px 0 28px;padding-left:1.3em;font-size:19px;font-weight:700;display:grid;gap:10px}
 #join .btn{background:#1231a8;color:#fff;box-shadow:0 6px 0 #07135a}#join .btn:hover{background:#1d3fe0}#soon{font-weight:800;font-size:19px}
-footer{padding-block:28px!important;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;color:var(--soft)}footer b{color:#fff}
 @media(max-width:680px){#join{grid-template-columns:1fr}#join img{max-width:200px;order:-1}}
 </style>
-<section class="band" id="join"><div><h2>Come and join us</h2><ol><li>Open the invite, in the Discord app or your browser.</li><li>Sign in, or make a Discord account if you're new.</li><li>Say hello and tell people what you're making.</li></ol><a class="btn" id="go" hidden>Join on Discord</a><p id="soon">The invite link is on its way. Check back soon.</p></div><img src="logo.png" alt=""></section>
-<footer class="band"><b>We code. We create. We build. We rise.</b><span>Code Creators X is a community server, not run by Discord.</span></footer>
+<section class="band" id="join"><div><h2>Come and join us</h2><p style="font-weight:800;font-size:19px;margin-top:10px">For ages 13 and over</p><ol><li>Open the invite, in the Discord app or your browser.</li><li>Sign in, or make a Discord account if you're new.</li><li>Say hello and tell people what you're making.</li></ol><button class="btn" id="go" hidden>Join on Discord</button><p id="soon">The invite link is on its way. Check back soon.</p></div><img src="logo.png" alt=""></section>
+<style>
+button.btn{border:0;font-family:inherit;cursor:pointer}
+#agree{border:0;border-radius:24px;padding:30px;width:min(520px,calc(100vw - 32px));background:#fff;color:#050823}#agree::backdrop{background:#050823cc}
+#agree h2{font-size:34px;margin-bottom:12px}#agree ul{margin:14px 0;padding-left:1.2em}#agree label{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:700}#agree input{width:24px;height:24px;flex:none;accent-color:#1231a8}
+#agree label a{color:#1231a8}#need{color:#b3123f;font-weight:800;min-height:1.6em}.two{display:flex;flex-wrap:wrap;gap:14px}#gojoin{background:#1231a8;color:#fff;box-shadow:0 6px 0 #07135a}#gojoin[aria-disabled=true]{background:#c3c9e6;color:#3a4270;box-shadow:0 6px 0 #9aa2c9;cursor:not-allowed}#young{background:#fff0c9;border-radius:14px;padding:12px 16px;margin-bottom:18px;font-size:16px}#young a{color:#1231a8;font-weight:800}#nope{background:#e6e9f8;color:#050823;box-shadow:none}
+</style>
+<dialog id="agree" aria-labelledby="agh"><h2 id="agh">Before you join</h2><p>The short version:</p><ul><li>CCX is for people aged 13 and over.</li><li>Be kind. No bullying, scams or malware.</li><li>Codey and the staff check messages to keep chat safe.</li></ul>
+<label><input type="checkbox" id="tick0"><span>I'm 13 or over, and old enough to use Discord in my country</span></label>
+<label><input type="checkbox" id="tick"><span>I agree to the <a href="terms.html" target="_blank">terms and conditions</a></span></label>
+<label><input type="checkbox" id="tick2"><span>I've read the <a href="privacy.html" target="_blank">privacy policy</a></span></label>
+<p id="need" role="alert"></p><p id="young"><b>Under 13?</b> Sorry, CCX isn't for you yet. Come back when you're old enough.</p><div class="two"><a class="btn" id="gojoin" role="link" tabindex="0">Agree and join</a><button class="btn" id="nope">Not now</button></div></dialog>
+<footer class="band"><b>We code. We create. We build. We rise.</b><span>Website and projects by the CCX Team. Code Creators X is not run by Discord. For ages 13 and over.</span><span><a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy policy</a></span></footer>
 
+<script src="projects.js"></script>
+<script src="site.js"></script>
 <script>{
 // INVITE LINK: change it here if you make a new one. It also supplies the member numbers.
 const INVITE='https://discord.gg/uyDzwVwKdv';
 const $=i=>document.getElementById(i);
-if(INVITE){$('go').href=INVITE;$('go').hidden=false;$('soon').hidden=true;document.querySelector('.join').href=INVITE}
+if(INVITE){$('go').hidden=false;$('soon').hidden=true;
+ // Joining: people agree to the terms and privacy policy first. Change the date in KEY to ask everyone again.
+ const KEY='ccx-agreed-2026-12-28b',D=$('agree'),A=$('tick0'),T=$('tick'),P=$('tick2'),J=$('gojoin');let ok=0;try{ok=localStorage.getItem(KEY)}catch{}
+ const upd=()=>{const y=A.checked&&T.checked&&P.checked;J.setAttribute('aria-disabled',!y);if(y){J.href=INVITE;$('need').textContent=''}else J.removeAttribute('href')};
+ if(ok)A.checked=T.checked=P.checked=true;A.onchange=T.onchange=P.onchange=upd;upd();
+ for(const b of [$('go'),document.querySelector('.join')])b.onclick=e=>{e.preventDefault();$('need').textContent='';D.showModal()};
+ J.onclick=e=>{if(!J.hasAttribute('href')){e.preventDefault();$('need').textContent='Tick all three boxes first.';return}try{localStorage.setItem(KEY,1)}catch{}setTimeout(()=>D.close(),300)};
+ $('nope').onclick=()=>D.close()}
 fetch('https://discord.com/api/v10/invites/'+INVITE.split('/').pop()+'?with_counts=true').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const m=d.approximate_member_count,o=d.approximate_presence_count;if(!Number.isInteger(m)||!Number.isInteger(o))return;
   const l=document.querySelector('.live'),k=document.createElement('small');k.textContent='Live from Discord';l.textContent=`${m} members, ${o} online`;l.append(k)
 }).catch(()=>{}); // if Discord can't be reached, the saved numbers stay
 const C=['#ff9a0a','#7fd0ff','#c08bff','#5fe08a','#fff'];
-$('lines').innerHTML=[[0,60,90],[24,110,50],[48,80,120],[48,140,40],[24,70],[24,100,80],[0,50]].map(([x,...w],r)=>{let p=204+x;return w.map((n,k)=>{const s=`<path d="M${p} ${130+r*31}h${n}" stroke="${C[(r+k*2)%5]}"/>`;p+=n+24;return s}).join('')}).join('');
+$('lines').innerHTML=[[0,60,90],[24,110,50],[48,80,120],[48,140,40],[24,70],[24,100,80],[0,50]].map(([x,...w],r)=>{let p=204+x;return w.map((n,k)=>{const s=`<path d="M${p} ${130+r*31}h${n}" stroke="${C[(r+k*2)%5]}" style="animation-delay:${r*.28+k*.14}s"/>`;p+=n+24;return s}).join('')}).join('');
 // STAFF: one line per person. n = name, a = picture file in the team folder
 const TEAM=[
   {n:"9_Souls", a:'team/9-souls.jpg'},
@@ -134,4 +178,17 @@ $('pre').innerHTML=Object.keys(P).map(k=>`<button type="button">${k}</button>`).
 $('pre').onclick=e=>{const v=P[e.target.textContent];if(v){t.value=v;run()}};
 t.oninput=run;
 run();
+// the project mosaic: everything in projects.js marked top:1
+$('mos').innerHTML=PROJECTS.filter(p=>p.top).slice(0,5).map((p,i)=>`<a href="${link(p)}"><img src="${p.img}" alt="" loading="lazy"><b>${p.n}${i?'':`<small>${p.d}</small>`}</b></a>`).join('');
+$('allp').textContent=`See all ${PROJECTS.length} projects`;
+// bots with an invite link in projects.js
+const bs=BOTS.filter(b=>b.n&&b.invite);$('bots').hidden=!bs.length;
+$('blist').innerHTML=bs.map(b=>`<article><h3>${b.n}</h3><p>${b.d}</p><a class="btn" href="${b.invite}">Add ${b.n}</a></article>`).join('');
+// a different Code Wars challenge each day
+const W=[['Profile Card',0,'Build a player profile card.'],['Neon Nav Bar',0,'Create a colorful navigation bar.'],['Color Switcher',0,'A button that repaints the page.'],['Click Counter',0,'Build a counter with three buttons.'],['Digital Clock',1,'Show the real time, ticking every second.'],['Calculator',1,'Two inputs, four operations.'],['Responsive Login',1,'A login form that validates in JavaScript.'],['Countdown Timer',1,'Count down from the number in the input.'],['Interactive Quiz',2,'A multi-question quiz with scoring.'],['Music Player UI',2,'Playlist logic, a play button and sliders.'],['Responsive Dashboard',2,'Stat cards and a bar chart.'],['Click Rush',2,'Click the moving target before time runs out.']];
+const now=new Date(),w=(Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5)*5)%12;
+$('dn').textContent=W[w][0];$('dd').textContent=W[w][2];$('dg').href='codewars/index.html#c'+(w+1);
+$('dl').textContent=['Easy, 50 XP','Medium, 100 XP','Hard, 200 XP'][W[w][1]];$('dl').style.background=['#5fe08a','#ffc531','#ff8fbf'][W[w][1]];
+let g={};try{g=JSON.parse(localStorage.getItem('ccxcw1'))||{}}catch{}
+if(g.u){const R=[['Code Recruit',0],['Byte Warrior',100],['Syntax Soldier',250],['Logic Commander',400],['Algorithm Knight',600],['Cyber Elite',850],['Code Legend',1100],['CCX Grandmaster',1400]],r=R.filter(x=>g.xp>=x[1]).pop();$('rank').textContent=`${g.u}, you're a ${r[0]} with ${g.xp} XP`;$('rank').insertAdjacentHTML('beforeend',`<div class="bar"><i style="width:${Math.min(100,g.xp/14)}%"></i></div>`)}
 }</script></body></html>
