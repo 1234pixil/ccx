@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Code Creators X</title>
+<meta name="claude:search" content="Home page for Code Creators X (CCX), a Discord server for people who code, game, chat and build. Visitors see what the server is about, restyle a spaceship by editing live CSS, see who to ask for help and find out how to join. Bright blue and orange with an illustrated desk, laptop, mug and coding books. A community landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--blue:#1d3fe0;--deep:#0a1038;--ink:#050823;--or:#ff9a0a;--white:#fff;--soft:#d5dcff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--ink);color:var(--white);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,48px)}h3{font-size:28px}p{margin:0;max-width:60ch}
+.band{padding:clamp(48px,7vw,88px) max(20px,calc((100vw - 1200px)/2),4vw)}
+[hidden]{display:none!important}a{color:inherit}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:8px 28px;border-radius:14px;background:var(--or);color:#1d0d00;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 6px 0 #b84a00}
+.btn:hover{background:#ffb13d}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b84a00}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.hero{background:linear-gradient(#1531c4,#2f62ff);overflow:hidden;position:relative}
+nav{display:flex;align-items:center;gap:6px 22px;padding:14px max(20px,calc((100vw - 1200px)/2),4vw);font-weight:800}
+nav img{width:56px;height:56px;border-radius:50%;display:block}
+nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:end;padding:0 max(20px,calc((100vw - 1200px)/2),4vw);position:relative;z-index:1}
+.say{align-self:center;padding:24px 0 110px;display:grid;gap:20px;justify-items:start}
+h1{font-size:clamp(44px,6vw,76px);text-shadow:0 5px 0 #0b1c86}
+.say p{font-size:19px}.live{font-weight:800}.live small{display:block;font:500 14px Nunito,sans-serif;color:var(--soft)}
+.scene{width:100%;display:block;margin-bottom:-2px}
+.desk{position:absolute;inset:auto 0 0;height:84px;background:linear-gradient(#ffa21f 0 12px,#e86a00 12px)}
+@media(max-width:680px){.top{grid-template-columns:1fr;gap:0}.say{padding:12px 0 20px}nav a.x{display:none}}
+</style>
+<header class="hero">
+<nav aria-label="Main"><a href="#top" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a class="x" href="#about">About</a><a class="x" href="#try">Try some code</a><a class="x" href="#team">Team</a><a href="#join">Join</a></nav>
+<div class="desk"></div>
+<div class="top" id="top">
+<div class="say"><h1>Code Creators X</h1><p>A Discord server for people who code, game, chat and build things together.</p><a class="btn join" href="#join">Join the server</a><p class="live">73 members, 19 online<small>Counted on 28 December 2026</small></p></div>
+<svg class="scene" viewBox="0 0 700 520" role="img" aria-label="A desk with a laptop showing code, a steaming mug and a stack of HTML, CSS and JS books">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#141c5c"/><stop offset="1" stop-color="#090d33"/></linearGradient><linearGradient id="m" x2="0" y2="1"><stop stop-color="#eef1ff"/><stop offset="1" stop-color="#a9b4ea"/></linearGradient></defs>
+<circle cx="370" cy="250" r="235" fill="#4b7bff" opacity=".55"/><circle cx="370" cy="250" r="170" fill="#7ba0ff" opacity=".45"/>
+<g fill="#ffc531"><path d="M318 48l-22-38 24-8 18 40zM356 38l2-38h26l-8 40zM400 46l24-36 20 14-26 32z"/><path d="M92 120l7 19 19 7-19 7-7 19-7-19-19-7 19-7zM626 90l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g>
+<path d="M20 470h670l-40 26H70z" fill="#a84300" opacity=".55"/>
+<!-- laptop -->
+<path d="M176 82h372q16 0 16 16v262H160V98q0-16 16-16z" fill="url(#m)"/><path d="M548 82q16 0 16 16v262h-14V82z" fill="#8792d0"/>
+<rect x="178" y="100" width="368" height="244" rx="6" fill="url(#s)"/>
+<path d="M178 100h210l-120 244h-90z" fill="#fff" opacity=".05"/>
+<g stroke-width="11" stroke-linecap="round" id="lines"></g>
+<path d="M160 360h404l66 104H94z" fill="#cdd5fa"/><path d="M172 370h380l38 58H134z" fill="#5c68ad"/><g stroke="#cdd5fa" stroke-width="3"><path d="M160 388h404M148 407h428M205 370l-24 58M250 370l-18 58M295 370l-11 58M340 370l-4 58M385 370l4 58M430 370l11 58M475 370l18 58M520 370l24 58"/></g><path d="M310 437h104l8 20H302z" fill="#aab5e8"/><path d="M94 464h536v8q0 8-10 8H104q-10 0-10-8z" fill="#7d89c9"/>
+<!-- mug -->
+<path d="M52 386q-48-4-46 38t56 34" fill="none" stroke="#0d2391" stroke-width="17"/><path d="M42 356h126v104q0 28-28 28H70q-28 0-28-28z" fill="#0f2cb8"/><path d="M42 356h40v132H70q-28 0-28-28z" fill="#2c52f0"/><ellipse cx="105" cy="356" rx="63" ry="15" fill="#5f83ff"/><ellipse cx="105" cy="358" rx="52" ry="10" fill="#4a1d08"/>
+<path d="M90 408l-20 17 20 17M124 408l20 17-20 17M113 402l-12 46" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 332q-22-26 0-48t2-46M122 330q20-22 2-42t4-40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+<!-- books -->
+<g font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" fill="#fff"><path d="M536 440h154v50H536q-14-25 0-50z" fill="#168a3a"/><path d="M664 446h26v38h-26z" fill="#fff3d6"/><text x="556" y="476">JS</text><path d="M524 388h152v52H524q-14-26 0-52z" fill="#ef4d12"/><path d="M650 394h26v40h-26z" fill="#fff3d6"/><text x="544" y="425">CSS</text><path d="M540 336h150v52H540q-14-26 0-52z" fill="#1231a8"/><path d="M664 342h26v40h-26z" fill="#fff3d6"/><text x="556" y="373">HTML</text></g>
+</svg></div></header>
+
+<style>
+#about{background:var(--ink);display:grid;gap:32px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.four article{border-radius:22px;padding:24px 22px 28px;display:grid;gap:12px;align-content:start}
+.four svg{width:100%;height:110px}.four p{font-weight:700}
+@media(max-width:940px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.four{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><h2>Four good reasons to be here</h2>
+<div class="four">
+<article style="background:#7a35ea"><svg viewBox="0 0 160 110" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 25L18 55l32 30M110 25l32 30-32 30"/><path d="M92 14L68 96" stroke="#ffc531"/></svg><h3>Code</h3><p>Talk HTML, CSS, JavaScript and whatever else you write. Stuck on a bug? Show it to someone.</p></article>
+<article style="background:#27c04d;color:#03250d"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M44 22h72c26 0 40 66 26 74-12 7-24-18-36-18H54c-12 0-24 25-36 18C4 88 18 22 44 22z" fill="#04471a"/><path d="M48 38h12v10h10v12H60v10H48V60H38V48h10z" fill="#fff"/><circle cx="104" cy="60" r="8" fill="#ffc531"/><circle cx="121" cy="45" r="8" fill="#fff"/></svg><h3>Game</h3><p>Find people to play with, or show off the game you're making yourself.</p></article>
+<article style="background:#1fb0ff;color:#02213a"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M36 10h88q22 0 22 22v24q0 22-22 22H72l-28 24V78h-8q-22 0-22-22V32q0-22 22-22z" fill="#fff"/><g fill="#0a4f9e"><circle cx="50" cy="44" r="8"/><circle cx="80" cy="44" r="8"/><circle cx="110" cy="44" r="8"/></g></svg><h3>Chat</h3><p>Hang out in text or voice. You don't need a project to say hello.</p></article>
+<article style="background:#ffb01f;color:#2e1400"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M50 22H24q0 34 34 36M110 22h26q0 34-34 36" fill="none" stroke="#a34700" stroke-width="9"/><path d="M46 10h68q2 58-34 62-36-4-34-62z" fill="#fff"/><path d="M46 10h20q0 44 14 62-36-4-34-62z" fill="#ffe3a6"/><path d="M73 70h14v16h20v14H53V86h20z" fill="#a34700"/></svg><h3>Build</h3><p>Turn an idea into something real, then post it so everyone can try it.</p></article>
+</div></section>
+
+<style>
+#try{background:#7a35ea;display:grid;gap:24px}
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:22px;overflow:hidden;background:var(--deep)}
+.ed{padding:22px;display:grid;gap:12px;align-content:start}
+label{font-weight:800}textarea{width:100%;height:216px;resize:vertical;border:2px solid #4a59b8;border-radius:12px;background:#050823;color:#ffe3a6;padding:14px;font:500 16px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.pre{display:flex;flex-wrap:wrap;gap:8px}.pre button{min-height:44px;padding:6px 16px;border:0;border-radius:10px;background:#2c52f0;color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}.pre button:hover{background:#4b6dff}
+.sky{display:grid;place-items:center;min-height:320px;overflow:hidden;contain:strict;background:radial-gradient(circle at 20% 25%,#fff 0 2px,#0000 3px),radial-gradient(circle at 75% 15%,#ffc531 0 3px,#0000 4px),radial-gradient(circle at 85% 70%,#fff 0 2px,#0000 3px),radial-gradient(circle at 30% 82%,#fff 0 3px,#0000 4px),linear-gradient(#0f1a6b,#2f62ff)}
+#ship{width:150px;color:#ff9a0a;transition:all .4s}#ship svg{width:100%;display:block}
+@media(max-width:680px){.lab{grid-template-columns:1fr}.sky{order:-1;min-height:260px}}
+</style>
+<section class="band" id="try"><h2>Fly this ship with CSS</h2><p>Change a number or a colour and watch what happens. That's real CSS, running as you type.</p>
+<div class="lab"><div class="ed"><label for="css">Styles for the ship</label><textarea id="css" spellcheck="false" autocapitalize="off" autocomplete="off">color: orange;
+width: 150px;
+transform: rotate(20deg);</textarea><div class="pre" id="pre"></div></div>
+<div class="sky"><div id="ship"><svg viewBox="0 0 120 190" role="img" aria-label="Spaceship"><path d="M44 146h32l-16 42z" fill="#ffc531"/><path d="M32 92L6 138l30-6zM88 92l26 46-30-6z" fill="currentColor"/><path d="M60 4c34 30 38 92 22 142H38C22 96 26 34 60 4z" fill="#fff"/><path d="M60 4c34 30 38 92 22 142H64C78 96 78 40 60 4z" fill="#b9c4f5"/><path d="M60 4c14 12 22 28 26 44H34C38 32 46 16 60 4z" fill="currentColor"/><circle cx="60" cy="78" r="16" fill="#1231a8"/><circle cx="60" cy="78" r="10" fill="#7fd0ff"/></svg></div></div></div></section>
+
+<style>
+#team{background:var(--blue);display:grid;gap:28px}
+#team ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#team li{background:var(--deep);border-radius:22px;padding:20px 24px;display:flex;align-items:center;gap:18px;font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+#team img{width:84px;height:84px;border-radius:50%;flex:none;background:#2c52f0}
+@media(max-width:900px){#team ul{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#team ul{grid-template-columns:1fr}#team li{padding:14px 18px}#team img{width:64px;height:64px}}
+</style>
+<section class="band" id="team"><h2>Got a question? Ask these people</h2><p>They help run CCX. Find them in the server and send them a message or a ping.</p><ul id="roles"></ul></section>
+
+<style>
+#join{background:var(--or);color:#1d0d00;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px 64px;align-items:center}
+#join img{width:100%;border-radius:50%;display:block}
+#join ol{margin:22px 0 28px;padding-left:1.3em;font-size:19px;font-weight:700;display:grid;gap:10px}
+#join .btn{background:#1231a8;color:#fff;box-shadow:0 6px 0 #07135a}#join .btn:hover{background:#1d3fe0}#soon{font-weight:800;font-size:19px}
+footer{padding-block:28px!important;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;color:var(--soft)}footer b{color:#fff}
+@media(max-width:680px){#join{grid-template-columns:1fr}#join img{max-width:200px;order:-1}}
+</style>
+<section class="band" id="join"><div><h2>Come and join us</h2><ol><li>Open the invite, in the Discord app or your browser.</li><li>Sign in, or make a Discord account if you're new.</li><li>Say hello and tell people what you're making.</li></ol><a class="btn" id="go" hidden>Join on Discord</a><p id="soon">The invite link is on its way. Check back soon.</p></div><img src="logo.png" alt=""></section>
+<footer class="band"><b>We code. We create. We build. We rise.</b><span>Code Creators X is a community server, not run by Discord.</span></footer>
+
+<script>{
+// INVITE LINK: change it here if you make a new one. It also supplies the member numbers.
+const INVITE='https://discord.gg/uyDzwVwKdv';
+const $=i=>document.getElementById(i);
+if(INVITE){$('go').href=INVITE;$('go').hidden=false;$('soon').hidden=true;document.querySelector('.join').href=INVITE}
+fetch('https://discord.com/api/v10/invites/'+INVITE.split('/').pop()+'?with_counts=true').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const m=d.approximate_member_count,o=d.approximate_presence_count;if(!Number.isInteger(m)||!Number.isInteger(o))return;
+  const l=document.querySelector('.live'),k=document.createElement('small');k.textContent='Live from Discord';l.textContent=`${m} members, ${o} online`;l.append(k)
+}).catch(()=>{}); // if Discord can't be reached, the saved numbers stay
+const C=['#ff9a0a','#7fd0ff','#c08bff','#5fe08a','#fff'];
+$('lines').innerHTML=[[0,60,90],[24,110,50],[48,80,120],[48,140,40],[24,70],[24,100,80],[0,50]].map(([x,...w],r)=>{let p=204+x;return w.map((n,k)=>{const s=`<path d="M${p} ${130+r*31}h${n}" stroke="${C[(r+k*2)%5]}"/>`;p+=n+24;return s}).join('')}).join('');
+// STAFF: one line per person. n = name, a = picture file in the team folder
+const TEAM=[
+  {n:"9_Souls", a:'team/9-souls.jpg'},
+  {n:"Agost.trz", a:'team/agost-trz.jpg'},
+  {n:"Galibriix", a:'team/galibriix.jpg'},
+  {n:"The Average Blizzard Enjoyer", a:'team/the-average-blizzard-enjoyer.jpg'},
+  {n:"The Void Adventurer", a:'team/the-void-adventurer.jpg'},
+  {n:"ann_loves_winter", a:'team/ann-loves-winter.jpg'},
+];
+for(const {n,a} of TEAM){const li=document.createElement('li'),im=new Image(),b=document.createElement('b');im.alt='';im.src=a;b.textContent=n;li.append(im,b);$('roles').append(li)}
+const P={Launch:'color: orange;\nwidth: 150px;\ntransform: rotate(20deg);',Tiny:'color: deeppink;\nwidth: 50px;\ntransform: translate(60px, -70px);','Upside down':'color: limegreen;\nwidth: 130px;\ntransform: rotate(180deg);',Ghost:'color: violet;\nwidth: 160px;\nopacity: 0.35;\nfilter: blur(2px);'};
+const t=$('css'),run=()=>{$('ship').style.cssText=t.value};
+$('pre').innerHTML=Object.keys(P).map(k=>`<button type="button">${k}</button>`).join('');
+$('pre').onclick=e=>{const v=P[e.target.textContent];if(v){t.value=v;run()}};
+t.oninput=run;
+run();
+}</script></body></html>
