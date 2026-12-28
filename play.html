@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CCX player</title>
+<meta name="claude:search" content="Opens a Code Creators X game or tool full size with a bar on top. Visitors use it to exit back to the project list or go full screen. Dark bar with a pink exit button. A game player page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}
+.barx{display:flex;align-items:center;gap:12px;padding:6px 12px;background:#0b1c86;flex:none}
+.barx a,.barx button{display:inline-flex;align-items:center;min-height:44px;border:0;border-radius:12px;padding:4px 20px;font:800 17px Nunito,sans-serif;text-decoration:none;cursor:pointer;flex:none}
+.barx a{background:#ff2f86;color:#fff}.barx a:hover{background:#ff5a9f}.barx button{background:#fff;color:#050823}
+.barx h1{font-size:20px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hold{flex:1;position:relative;min-height:0}#hold iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#wait[hidden]{display:none}#wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:20px;font-weight:700}
+</style></head><body>
+<div class="barx"><a href="projects.html" id="exit">Exit</a><h1 id="name"></h1><button id="full">Full screen</button></div>
+<div id="hold"><div id="wait"><span>Loading. Big games can take a moment.</span></div></div>
+<script src="projects.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const open=()=>{const p=PROJECTS.find(x=>slug(x)==location.hash.slice(1));if(!p){location.replace('projects.html');return}
+ $('name').textContent=p.n;document.title=p.n+' - CCX';document.querySelector('#hold iframe')?.remove();
+ const f=document.createElement('iframe');f.title=p.n;f.allow='fullscreen; autoplay; gamepad; clipboard-write';f.allowFullscreen=true;f.src=p.u;
+ f.onload=()=>{$('wait').hidden=true;f.focus()};$('wait').hidden=false;$('hold').append(f)};
+if(!document.fullscreenEnabled)$('full').hidden=true;
+$('full').onclick=()=>{const f=document.querySelector('#hold iframe');f?.requestFullscreen?.().then(()=>f.focus()).catch(()=>{})};
+addEventListener('hashchange',open);open();
+}</script></body></html>
