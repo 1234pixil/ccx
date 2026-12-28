@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CCX Code Lab</title>
+<meta name="claude:search" content="A small online code editor. Visitors write HTML, CSS and JavaScript, watch the result update live, read console messages, load starter examples and copy the finished page. Purple with dark editor panes. Similar to CodePen or JSFiddle.">
+<meta name="description" content="A small online code editor. Visitors write HTML, CSS and JavaScript, watch the result update live, read console messages, load starter examples and copy the finished page. Purple with dark editor panes. Similar to CodePen or JSFiddle.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<style>
+body{background:#5a1fc0}.pagehead{padding-bottom:24px}.pagehead h1{text-shadow:0 5px 0 #2d0a6b}
+.lab{padding:0 max(16px,2.5vw) 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.box{background:var(--deep);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.r{display:flex;flex-wrap:wrap;gap:8px}.r button{min-height:44px;border:0;border-radius:10px;padding:6px 16px;font:800 16px Nunito,sans-serif;background:#26306e;color:#fff;cursor:pointer}.r button:hover{background:#3a479c}.r button[aria-selected=true]{background:#fff;color:#050823}.r .o{background:var(--or);color:#1d0d00;margin-left:auto}
+textarea{width:100%;height:460px;border:0;border-radius:12px;background:#050823;color:#ffe3a6;padding:16px;font:500 16px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:vertical;tab-size:2;white-space:pre;overflow:auto}
+iframe{width:100%;height:400px;border:0;border-radius:12px;background:#fff}#log{background:#050823;border-radius:12px;height:104px;overflow:auto;padding:10px 14px;font:500 14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}#log .error{color:#ff8fa3}
+@media(max-width:820px){.lab{grid-template-columns:1fr}textarea{height:300px}}
+</style>
+<header><nav class="main" aria-label="Main"><a href="index.html" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="codewars/index.html">Code Wars</a><a href="lab.html" aria-current=page>Code Lab</a><a href="codey.html">Codey</a><a href="index.html#join">Join</a></nav><div class="pagehead"><h1>Code Lab</h1><p>Write HTML, CSS and JavaScript and see it run. Your code is saved in this browser.</p><div class="r" id="ex" aria-label="Starter examples"></div></div></header>
+<main class="lab"><div class="box"><div class="r" role="tablist"><button role="tab" data-t="0" aria-selected="true">HTML</button><button role="tab" data-t="1" aria-selected="false">CSS</button><button role="tab" data-t="2" aria-selected="false">JavaScript</button><button class="o" id="cp">Copy page</button></div>
+<textarea id="e0" spellcheck="false" autocapitalize="off" aria-label="HTML"></textarea><textarea id="e1" spellcheck="false" autocapitalize="off" aria-label="CSS" hidden></textarea><textarea id="e2" spellcheck="false" autocapitalize="off" aria-label="JavaScript" hidden></textarea></div>
+<div class="box"><iframe id="out" sandbox="allow-scripts" title="Your page"></iframe><b>Console</b><div id="log" aria-live="polite"></div></div></main>
+<footer class="band"><b>We code. We create. We build. We rise.</b><span>Website and projects by the CCX Team. Code Creators X is not run by Discord. For ages 13 and over.</span><span><a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy policy</a></span></footer>
+<script src="site.js"></script>
+<script>{
+const $=i=>document.getElementById(i),E=[0,1,2].map(i=>$('e'+i)),T=[...document.querySelectorAll('[data-t]')],KEY='ccxlab1';
+const X={
+'Neon button':['<button id="b">Press me</button>','body {\n  background: #0a1038;\n  display: grid;\n  place-items: center;\n  min-height: 90vh;\n}\n#b {\n  font: bold 28px sans-serif;\n  color: white;\n  background: #ff2f86;\n  border: 0;\n  border-radius: 16px;\n  padding: 20px 40px;\n  box-shadow: 0 0 40px #ff2f86;\n  cursor: pointer;\n  transition: transform 0.2s;\n}\n#b:hover {\n  transform: scale(1.1) rotate(-3deg);\n}','let clicks = 0;\nconst button = document.querySelector("#b");\n\nbutton.addEventListener("click", () => {\n  clicks++;\n  button.textContent = "Clicked " + clicks;\n  console.log("That is click number", clicks);\n});'],
+'Bouncing balls':['<canvas id="c" width="600" height="360"></canvas>','body {\n  margin: 0;\n  background: #050823;\n}\ncanvas {\n  width: 100%;\n  display: block;\n}','const c = document.querySelector("#c");\nconst ctx = c.getContext("2d");\nconst colors = ["#ff9a0a", "#27c04d", "#1fb0ff", "#ff2f86"];\n\n// try changing 20 to 200\nconst balls = Array.from({ length: 20 }, (_, i) => ({\n  x: Math.random() * 600,\n  y: Math.random() * 200,\n  vx: Math.random() * 6 - 3,\n  vy: 0,\n  r: 10 + Math.random() * 18,\n  color: colors[i % 4]\n}));\n\nfunction draw() {\n  ctx.clearRect(0, 0, 600, 360);\n  for (const b of balls) {\n    b.vy += 0.25; // gravity\n    b.x += b.vx;\n    b.y += b.vy;\n    if (b.y > 360 - b.r) { b.y = 360 - b.r; b.vy *= -0.95; }\n    if (b.x < b.r || b.x > 600 - b.r) b.vx *= -1;\n    ctx.fillStyle = b.color;\n    ctx.beginPath();\n    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n  requestAnimationFrame(draw);\n}\ndraw();'],
+'Drawing pad':['<input type="color" id="col" value="#ff2f86">\n<button id="clear">Clear</button>\n<canvas id="c" width="700" height="420"></canvas>','body {\n  font-family: sans-serif;\n  background: #ffe9c2;\n}\ncanvas {\n  display: block;\n  width: 100%;\n  background: white;\n  border-radius: 12px;\n  margin-top: 8px;\n  touch-action: none;\n}','const c = document.querySelector("#c");\nconst ctx = c.getContext("2d");\nctx.lineWidth = 8;\nctx.lineCap = "round";\n\nfunction spot(e) {\n  const r = c.getBoundingClientRect();\n  return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height];\n}\n\nc.onpointerdown = e => {\n  ctx.beginPath();\n  ctx.moveTo(...spot(e));\n};\nc.onpointermove = e => {\n  if (!e.buttons) return;\n  ctx.strokeStyle = document.querySelector("#col").value;\n  ctx.lineTo(...spot(e));\n  ctx.stroke();\n};\ndocument.querySelector("#clear").onclick = () => ctx.clearRect(0, 0, 700, 420);'],
+'Reaction timer':['<div id="box">Click to start</div>','#box {\n  height: 85vh;\n  display: grid;\n  place-items: center;\n  font: bold 32px sans-serif;\n  color: white;\n  text-align: center;\n  background: #1231a8;\n  border-radius: 16px;\n  cursor: pointer;\n  user-select: none;\n}','const box = document.querySelector("#box");\nlet state = "idle", timer, start;\n\nbox.onclick = () => {\n  if (state === "wait") {\n    clearTimeout(timer);\n    state = "idle";\n    box.style.background = "#1231a8";\n    box.textContent = "Too soon! Click to retry";\n  } else if (state === "go") {\n    const ms = Math.round(performance.now() - start);\n    state = "idle";\n    box.style.background = "#1231a8";\n    box.textContent = ms + " ms. Click to retry";\n    console.log("Your time:", ms, "ms");\n  } else {\n    state = "wait";\n    box.style.background = "#c01440";\n    box.textContent = "Wait for green...";\n    timer = setTimeout(() => {\n      state = "go";\n      start = performance.now();\n      box.style.background = "#168a3a";\n      box.textContent = "CLICK!";\n    }, 1000 + Math.random() * 3000);\n  }\n};'],
+'Blank page':['<h1>Hello CCX</h1>','','']};
+const PRE='<script>for(const k of ["log","warn","error"])console[k]=(...a)=>parent.postMessage({ccx:k,m:a.map(x=>{try{return typeof x=="object"?JSON.stringify(x):String(x)}catch{return String(x)}}).join(" ")},"*");addEventListener("error",e=>console.error(e.message));addEventListener("unhandledrejection",e=>console.error(String(e.reason)))<\/script>';
+const page=p=>`<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>My CCX page</title>\n${p}<style>\n${E[1].value}\n</style>\n</head>\n<body>\n${E[0].value}\n<script>\n${E[2].value.replace(/<\/script/gi,'<\\/script')}\n<\/script>\n</body>\n</html>`;
+let tm;const run=()=>{$('log').textContent='';$('out').srcdoc=page(PRE)};
+const soon=()=>{clearTimeout(tm);tm=setTimeout(run,500);try{localStorage.setItem(KEY,JSON.stringify(E.map(e=>e.value)))}catch{}};
+const tab=n=>{T.forEach((b,i)=>b.setAttribute('aria-selected',i==n));E.forEach((e,i)=>e.hidden=i!=n)};
+T.forEach((b,i)=>b.onclick=()=>tab(i));
+E.forEach(e=>{e.oninput=soon;e.onkeydown=v=>{if(v.key=='Tab'&&!v.shiftKey){v.preventDefault();e.setRangeText('  ',e.selectionStart,e.selectionEnd,'end');soon()}}});
+$('ex').innerHTML=Object.keys(X).map(k=>`<button>${k}</button>`).join('');
+$('ex').onclick=e=>{const b=e.target,n=b.dataset.n||b.textContent,x=X[n];if(!x)return;
+ const mine=E.some(a=>a.value.trim())&&!Object.values(X).some(y=>y.every((c,i)=>c==E[i].value));
+ if(mine&&!b.dataset.n){b.dataset.n=n;b.textContent='Replace your code?';setTimeout(()=>{b.textContent=n;delete b.dataset.n},2500);return}
+ b.textContent=n;delete b.dataset.n;put(x)};
+function put(x){E.forEach((a,i)=>a.value=x[i]);tab(x[2]?2:0);soon()}
+addEventListener('message',e=>{if(e.source!=$('out').contentWindow||!e.data?.ccx)return;const d=document.createElement('div');d.className=e.data.ccx;d.textContent=e.data.m;if($('log').childElementCount>200)$('log').firstChild.remove();$('log').append(d);$('log').scrollTop=1e9});
+$('cp').onclick=()=>navigator.clipboard.writeText(page('')).then(()=>{$('cp').textContent='Copied'},()=>{$('cp').textContent='Copy blocked'}).then(()=>setTimeout(()=>$('cp').textContent='Copy page',1500));
+let sv;try{sv=JSON.parse(localStorage.getItem(KEY))}catch{}
+const boot=d=>{const v=Array.isArray(d?.v)?d.v:Array.isArray(sv)?sv:X['Bouncing balls'];E.forEach((a,i)=>a.value=v[i]||'');tab(d?.v||sv?0:2);run()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:E.map(e=>e.value)}));hot?.ready?hot.ready(boot):boot();
+}</script></body></html>
