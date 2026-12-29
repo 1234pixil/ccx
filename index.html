@@ -24,10 +24,10 @@ h1{font-size:clamp(44px,6vw,76px);text-shadow:0 5px 0 #0b1c86}
 @media(max-width:680px){.top{grid-template-columns:1fr;gap:0}.say{padding:12px 0 20px}}
 </style>
 <header class="hero">
-<nav class="main" aria-label="Main"><a href="index.html" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a href="index.html" aria-current=page>Home</a><a href="projects.html">Projects</a><a href="codewars/index.html">Code Wars</a><a href="lab.html">Code Lab</a><a href="codey.html">Codey</a><a href="index.html#join">Join</a></nav>
+<nav class="main" aria-label="Main"><a href="index.html" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a href="index.html" aria-current=page>Home</a><a href="projects.html">Projects</a><a href="levels.html">Levels</a><a href="codewars/index.html">Code Wars</a><a href="lab.html">Code Lab</a><a href="codey.html">Codey</a><a href="passport.html">Passport</a><a href="vault.html">Vault</a><a href="index.html#join">Join</a></nav>
 <div class="desk"></div>
 <div class="top" id="top">
-<div class="say"><h1>Code Creators X</h1><p>A Discord server for people who code, game, chat and build things together.</p><div class="go2"><a class="btn join" href="#join">Join the server</a><a class="btn alt" href="projects.html">See what we made</a></div><p class="live">73 members, 19 online<small>Counted on 28 December 2026</small></p></div>
+<div class="say"><h1>Code Creators X</h1><p>A Discord server for people who code, game, chat and build things together.</p><div class="go2"><a class="btn join" href="#join">Join the server</a><a class="btn alt" href="galaxy.html">Fly the galaxy</a></div><p class="live">73 members, 19 online<small>Counted on 28 December 2026</small></p></div>
 <svg class="scene" viewBox="0 0 700 520" role="img" aria-label="A desk with a laptop showing code, a steaming mug and a stack of HTML, CSS and JS books">
 <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#141c5c"/><stop offset="1" stop-color="#090d33"/></linearGradient><linearGradient id="m" x2="0" y2="1"><stop stop-color="#eef1ff"/><stop offset="1" stop-color="#a9b4ea"/></linearGradient></defs>
 <circle cx="370" cy="250" r="235" fill="#4b7bff" opacity=".55"/><circle cx="370" cy="250" r="170" fill="#7ba0ff" opacity=".45"/>
@@ -39,13 +39,19 @@ h1{font-size:clamp(44px,6vw,76px);text-shadow:0 5px 0 #0b1c86}
 <path d="M178 100h210l-120 244h-90z" fill="#fff" opacity=".05"/>
 <g stroke-width="11" stroke-linecap="round" id="lines"></g>
 <path d="M160 360h404l66 104H94z" fill="#cdd5fa"/><path d="M172 370h380l38 58H134z" fill="#5c68ad"/><g stroke="#cdd5fa" stroke-width="3"><path d="M160 388h404M148 407h428M205 370l-24 58M250 370l-18 58M295 370l-11 58M340 370l-4 58M385 370l4 58M430 370l11 58M475 370l18 58M520 370l24 58"/></g><path d="M310 437h104l8 20H302z" fill="#aab5e8"/><path d="M94 464h536v8q0 8-10 8H104q-10 0-10-8z" fill="#7d89c9"/>
-<!-- mug -->
+<!-- mug --><g id="mug">
 <path d="M52 386q-48-4-46 38t56 34" fill="none" stroke="#0d2391" stroke-width="17"/><path d="M42 356h126v104q0 28-28 28H70q-28 0-28-28z" fill="#0f2cb8"/><path d="M42 356h40v132H70q-28 0-28-28z" fill="#2c52f0"/><ellipse cx="105" cy="356" rx="63" ry="15" fill="#5f83ff"/><ellipse cx="105" cy="358" rx="52" ry="10" fill="#4a1d08"/>
 <path d="M90 408l-20 17 20 17M124 408l20 17-20 17M113 402l-12 46" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 <path class="steam" d="M88 332q-22-26 0-48t2-46M122 330q20-22 2-42t4-40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
-<!-- books -->
-<g font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" fill="#fff"><path d="M536 440h154v50H536q-14-25 0-50z" fill="#168a3a"/><path d="M664 446h26v38h-26z" fill="#fff3d6"/><text x="556" y="476">JS</text><path d="M524 388h152v52H524q-14-26 0-52z" fill="#ef4d12"/><path d="M650 394h26v40h-26z" fill="#fff3d6"/><text x="544" y="425">CSS</text><path d="M540 336h150v52H540q-14-26 0-52z" fill="#1231a8"/><path d="M664 342h26v40h-26z" fill="#fff3d6"/><text x="556" y="373">HTML</text></g>
+</g><!-- books -->
+<g font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" fill="#fff"><g id="bk-js"><path d="M536 440h154v50H536q-14-25 0-50z" fill="#168a3a"/><path d="M664 446h26v38h-26z" fill="#fff3d6"/><text x="556" y="476">JS</text></g><g id="bk-css"><path d="M524 388h152v52H524q-14-26 0-52z" fill="#ef4d12"/><path d="M650 394h26v40h-26z" fill="#fff3d6"/><text x="544" y="425">CSS</text></g><g id="bk-html"><path d="M540 336h150v52H540q-14-26 0-52z" fill="#1231a8"/><path d="M664 342h26v40h-26z" fill="#fff3d6"/><text x="556" y="373">HTML</text></g></g>
 </svg></div></header>
+
+<style>
+#up{background:#050823;display:grid;gap:28px}.upg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.upg a{border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s}.upg a:hover{transform:translateY(-6px)}.upg img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0b1c86}.upg div{padding:16px 20px 22px;display:grid;gap:6px;flex:1;align-content:start}.upg small{font-size:15px;font-weight:800}.upg h3{font-size:26px}
+@media(max-width:900px){.upg{grid-template-columns:1fr 1fr;gap:12px}.upg div{padding:12px 14px 16px}.upg h3{font-size:21px}.upg p{font-size:15px;line-height:1.4}}@media(max-width:430px){.upg p{display:none}}
+</style>
+<section class="band" id="up"><h2>Nine upgrades to explore</h2><div class="upg" id="upg"></div></section>
 
 <style>
 #about{background:var(--ink);display:grid;gap:32px}
@@ -173,11 +179,15 @@ const TEAM=[
 ];
 for(const {n,a} of TEAM){const li=document.createElement('li'),im=new Image(),b=document.createElement('b');im.alt='';im.src=a;b.textContent=n;li.append(im,b);$('roles').append(li)}
 const P={Launch:'color: orange;\nwidth: 150px;\ntransform: rotate(20deg);',Tiny:'color: deeppink;\nwidth: 50px;\ntransform: translate(60px, -70px);','Upside down':'color: limegreen;\nwidth: 130px;\ntransform: rotate(180deg);',Ghost:'color: violet;\nwidth: 160px;\nopacity: 0.35;\nfilter: blur(2px);'};
-const t=$('css'),run=()=>{$('ship').style.cssText=t.value};
+const t=$('css'),run=()=>{$('ship').style.cssText=t.value;if($('ship').style.color=='gold')CCX.secret('gold')};
 $('pre').innerHTML=Object.keys(P).map(k=>`<button type="button">${k}</button>`).join('');
-$('pre').onclick=e=>{const v=P[e.target.textContent];if(v){t.value=v;run()}};
-t.oninput=run;
-run();
+$('pre').onclick=e=>{const v=P[e.target.textContent];if(v){t.value=v;run();CCX.stamp('ship')}};
+t.oninput=()=>{run();CCX.stamp('ship')};
+run();CCX.stamp('welcome');
+// one tile for each website level
+$('upg').innerHTML=LEVELS.slice(1).map((l,i)=>`<a href="${l.u}" style="background:${['#168a3a','#7a35ea','#c01440','#0a6fa8','#b01d64','#0a6f4a','#8a5a00','#b3265c','#5e4a12'][i%9]}"><img src="${l.i}" alt="" loading="lazy"><div><small>Level ${i+2}</small><h3>${l.n}</h3><p>${l.d}</p></div></a>`).join('');
+// secrets on this page
+{let m=0,o='';const pop=e=>e.animate?.([{transform:'none'},{transform:'translateY(-14px) rotate(-4deg)'},{transform:'none'}],{duration:350});$('mug').onclick=()=>{pop($('mug'));CCX.tone(300+m*120,90);if(++m==3)CCX.secret('mug')};for(const k of['html','css','js'])$('bk-'+k).onclick=()=>{pop($('bk-'+k));CCX.tone({html:400,css:500,js:600}[k],90);o=(o+k[0]).slice(-3);if(o=='hcj')CCX.secret('books')}}
 // the project mosaic: everything in projects.js marked top:1
 $('mos').innerHTML=PROJECTS.filter(p=>p.top).slice(0,5).map((p,i)=>`<a href="${link(p)}"><img src="${p.img}" alt="" loading="lazy"><b>${p.n}${i?'':`<small>${p.d}</small>`}</b></a>`).join('');
 $('allp').textContent=`See all ${PROJECTS.length} projects`;
