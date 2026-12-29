@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Home page for Code Creators X (CCX), a Discord server for people who code, game, chat and build. Visitors play games made in CCX, take on a daily coding challenge, restyle a spaceship with live CSS, see who to ask for help and join. Bright blue and orange with an illustrated desk, laptop and coding books. A community landing page.">
 <meta name="description" content="Home page for Code Creators X (CCX), a Discord server for people who code, game, chat and build. Visitors play games made in CCX, take on a daily coding challenge, restyle a spaceship with live CSS, see who to ask for help and join. Bright blue and orange with an illustrated desk, laptop and coding books. A community landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="logo.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1531c4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="site.css">
 </head><body>
@@ -24,7 +24,7 @@ h1{font-size:clamp(44px,6vw,76px);text-shadow:0 5px 0 #0b1c86}
 @media(max-width:680px){.top{grid-template-columns:1fr;gap:0}.say{padding:12px 0 20px}}
 </style>
 <header class="hero">
-<nav class="main" aria-label="Main"><a href="index.html" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a href="index.html" aria-current=page>Home</a><a href="projects.html">Projects</a><a href="levels.html">Levels</a><a href="codewars/index.html">Code Wars</a><a href="lab.html">Code Lab</a><a href="codey.html">Codey</a><a href="passport.html">Passport</a><a href="vault.html">Vault</a><a href="index.html#join">Join</a></nav>
+<nav class="main" aria-label="Main"><a href="index.html" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a href="index.html" aria-current=page>Home</a><a href="projects.html">Projects</a><a href="arcade.html">Arcade</a><a href="levels.html">Levels</a><a href="codewars/index.html">Code Wars</a><a href="lab.html">Code Lab</a><a href="codey.html">Codey</a><a href="passport.html">Passport</a><a href="vault.html">Vault</a><a href="index.html#join">Join</a></nav>
 <div class="desk"></div>
 <div class="top" id="top">
 <div class="say"><h1>Code Creators X</h1><p>A Discord server for people who code, game, chat and build things together.</p><div class="go2"><a class="btn join" href="#join">Join the server</a><a class="btn alt" href="galaxy.html">Fly the galaxy</a></div><p class="live">73 members, 19 online<small>Counted on 28 December 2026</small></p></div>
@@ -48,10 +48,11 @@ h1{font-size:clamp(44px,6vw,76px);text-shadow:0 5px 0 #0b1c86}
 </svg></div></header>
 
 <style>
+.ar{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}.ar a{border-radius:18px;padding:16px 10px 14px;text-decoration:none;display:grid;justify-items:center;align-content:start;gap:8px;text-align:center;font-weight:800;line-height:1.2;transition:transform .18s}.ar a:hover{transform:translateY(-6px)}.ar svg{width:52px;height:52px}
 #up{background:#050823;display:grid;gap:28px}.upg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.upg a{border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s}.upg a:hover{transform:translateY(-6px)}.upg img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0b1c86}.upg div{padding:16px 20px 22px;display:grid;gap:6px;flex:1;align-content:start}.upg small{font-size:15px;font-weight:800}.upg h3{font-size:26px}
 @media(max-width:900px){.upg{grid-template-columns:1fr 1fr;gap:12px}.upg div{padding:12px 14px 16px}.upg h3{font-size:21px}.upg p{font-size:15px;line-height:1.4}}@media(max-width:430px){.upg p{display:none}}
 </style>
-<section class="band" id="up"><h2>Nine upgrades to explore</h2><div class="upg" id="upg"></div></section>
+<section class="band" id="up"><h2>99 upgrades to explore</h2><div class="upg" id="upg"></div><h3 style="font-size:34px;margin-top:14px">And 41 more in the Arcade</h3><div id="arcs" class="ar"></div><a class="btn" href="arcade.html" style="justify-self:start">Open the Arcade</a><h3 style="font-size:34px;margin-top:22px">And 49 that make the website better</h3><div id="plus" class="ar"></div></section>
 
 <style>
 #about{background:var(--ink);display:grid;gap:32px}
@@ -185,7 +186,9 @@ $('pre').onclick=e=>{const v=P[e.target.textContent];if(v){t.value=v;run();CCX.s
 t.oninput=()=>{run();CCX.stamp('ship')};
 run();CCX.stamp('welcome');
 // one tile for each website level
-$('upg').innerHTML=LEVELS.slice(1).map((l,i)=>`<a href="${l.u}" style="background:${['#168a3a','#7a35ea','#c01440','#0a6fa8','#b01d64','#0a6f4a','#8a5a00','#b3265c','#5e4a12'][i%9]}"><img src="${l.i}" alt="" loading="lazy"><div><small>Level ${i+2}</small><h3>${l.n}</h3><p>${l.d}</p></div></a>`).join('');
+$('upg').innerHTML=LEVELS.slice(1,10).map((l,i)=>`<a href="${l.u}" style="background:${['#168a3a','#7a35ea','#c01440','#0a6fa8','#b01d64','#0a6f4a','#8a5a00','#b3265c','#5e4a12'][i%9]}"><img src="${l.i}" alt="" loading="lazy"><div><small>Level ${i+2}</small><h3>${l.n}</h3><p>${l.d}</p></div></a>`).join('');
+document.getElementById('arcs').innerHTML=LEVELS.slice(10,51).map((l,i)=>`<a href="${l.u}" style="background:${['#168a3a','#7a35ea','#c01440','#0a6fa8','#b01d64','#0a6f4a','#8a5a00','#1531c4'][i%8]}">${CCX.icon(l.ic)}${l.n}</a>`).join('');
+document.getElementById('plus').innerHTML=LEVELS.slice(51).map((l,i)=>`<a href="${l.u}" style="background:${['#1531c4','#a34700','#0a6f4a','#7a35ea','#b01d64','#0a6fa8','#c01440'][i%7]}">${CCX.icon(l.ic)}${l.n}</a>`).join('');
 // secrets on this page
 {let m=0,o='';const pop=e=>e.animate?.([{transform:'none'},{transform:'translateY(-14px) rotate(-4deg)'},{transform:'none'}],{duration:350});$('mug').onclick=()=>{pop($('mug'));CCX.tone(300+m*120,90);if(++m==3)CCX.secret('mug')};for(const k of['html','css','js'])$('bk-'+k).onclick=()=>{pop($('bk-'+k));CCX.tone({html:400,css:500,js:600}[k],90);o=(o+k[0]).slice(-3);if(o=='hcj')CCX.secret('books')}}
 // the project mosaic: everything in projects.js marked top:1
