@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CCX Pixel Studio</title>
+<meta name="claude:search" content="A pixel art editor. Visitors draw on an 8, 16 or 24 square grid with colours, fill, mirror and undo, save drawings, copy them as CSS or turn one into a walking pet. Bright blue page with a white grid. A sprite maker.">
+<meta name="description" content="A pixel art editor. Visitors draw on an 8, 16 or 24 square grid with colours, fill, mirror and undo, save drawings, copy them as CSS or turn one into a walking pet. Bright blue page with a white grid. A sprite maker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<style>
+body{background:#1fb0ff;color:#04203a}nav.main a{color:#04203a}footer{background:#0a1038}
+.wk{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:22px;padding:0 max(18px,calc((100vw - 1120px)/2),4vw) 90px;align-items:start}
+#cv{width:100%;aspect-ratio:1;display:block;border-radius:22px;background:#fff;touch-action:none;cursor:crosshair;box-shadow:0 14px 40px #04203a66}.sd{display:grid;gap:16px}.cd{background:#fff;border-radius:22px;padding:18px 20px;display:grid;gap:12px}.cd h2{font-size:24px}.cd p{font-size:16px}
+#pal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}#pal button{aspect-ratio:1;min-height:36px;border-radius:10px;border:3px solid #04203a22;cursor:pointer;padding:0}#pal button[aria-pressed=true]{border-color:#04203a;box-shadow:0 0 0 3px #ffb01f}#pal input{width:100%;height:100%;min-height:36px;border:0;padding:0;background:none;cursor:pointer}
+.tl{display:flex;flex-wrap:wrap;gap:8px}.tl button,.tl select{min-height:46px;border:0;border-radius:12px;padding:5px 16px;font:800 16px Nunito,sans-serif;background:#dff2ff;color:#04203a;cursor:pointer}.tl button[aria-pressed=true]{background:#04203a;color:#fff}.tl .o{background:var(--or)}
+#gal{display:grid;grid-template-columns:repeat(auto-fill,64px);gap:10px}#gal button{width:64px;height:64px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:#eef6fc}#gal canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+@media(max-width:820px){.wk{grid-template-columns:1fr}}
+</style>
+<nav class="main" aria-label="Main"><a href="index.html" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="levels.html" aria-current=page>Levels</a><a href="codewars/index.html">Code Wars</a><a href="lab.html">Code Lab</a><a href="codey.html">Codey</a><a href="passport.html">Passport</a><a href="vault.html">Vault</a><a href="index.html#join">Join</a></nav><div class="hdr"><h1>Pixel Studio</h1><p>Fill in the squares. Tap a colour, then draw.</p></div>
+<main class="wk"><canvas id="cv" aria-label="Drawing grid"></canvas><div class="sd">
+<div class="cd"><div id="pal" role="group" aria-label="Colours"></div><div class="tl" id="tls"><button data-t="pen" aria-pressed="true">Draw</button><button data-t="fill" aria-pressed="false">Fill</button><button data-t="rub" aria-pressed="false">Rub out</button><button id="mir" aria-pressed="false">Mirror</button><button id="un">Undo</button><button id="clr">Clear</button><select id="sz" aria-label="Grid size"><option value="8">8 x 8</option><option value="16" selected>16 x 16</option><option value="24">24 x 24</option></select></div></div>
+<div class="cd"><h2>Your drawings</h2><div class="tl"><button class="o" id="sv">Save drawing</button><button id="pt">Make it my pet</button><button id="cs">Copy as CSS</button></div><p id="ms" role="status">Saved drawings stay in this browser.</p><div id="gal"></div></div>
+<div class="cd"><h2>Need a start?</h2><div class="tl" id="ex"></div></div></div></main>
+<footer class="band"><b>We code. We create. We build. We rise.</b><span>Website and projects by the CCX Team. Code Creators X is not run by Discord. For ages 13 and over.</span><span><a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy policy</a></span></footer>
+<script src="site.js"></script>
+<script>{
+const $=i=>document.getElementById(i),cv=$('cv'),x=cv.getContext('2d'),COL=['#050823','#ffffff','#8a93b8','#c01440','#ff2f86','#ff9a0a','#ffe14a','#27c04d','#0d6b2c','#1fb0ff','#1231a8','#7a35ea','#c08bff','#a34700','#ffc58a'];
+let N=16,A=Array(256).fill(''),col='#ff2f86',tool='pen',mir=false,U=[],G=CCX.get('ccx-art',[]),down=false,last=-1;
+const D={k:'#050823',w:'#ffffff',r:'#c01440',p:'#ff2f86',o:'#ff9a0a',y:'#ffe14a',g:'#27c04d',b:'#1fb0ff',n:'#1231a8',v:'#7a35ea'};
+const EX={Heart:'................|..kkkk....kkkk..|.kppppk..kppppk.|kpwwpppkkppppppk|kpwppppppppppppk|kpppppppppppppprk|kppppppppppppprk|kppppppppppppprk|.kppppppppppprk.|..kppppppppprk..|...kppppppprk...|....kppppprk....|.....kppprk.....|......kprk......|.......kk.......|................',Rocket:'.......kk.......|......koook.....|.....koooook....|.....kwwwwwk....|....kwwwwwwwk...|....kwnnnnnwk...|....kwnbbbnwk...|....kwnnnnnwk...|....kwwwwwwwk...|...kkwwwwwwwkk..|..kokwwwwwwwkok.|..kookwwwwwkook.|..kok.kkkkk.kok.|..kk..yoooy..kk.|.......yoy......|........y.......',Bug:'....k......k....|.....k....k.....|......kkkk......|.....kvvvvk.....|....kvwvvwvk....|....kvkvvkvk....|.k..kvvvvvvk..k.|..kkvvvkkvvvkk..|...kvgvkkvgvk...|.kkkvvvkkvvvkkk.|...kvgvkkvgvk...|..kkvvvkkvvvkk..|.k..kvvkkvvk..k.|.....kkkkkk.....|....k......k....|................'};
+const put=(i,c)=>{if(i<0)return;A[i]=c;if(mir){const r=i/N|0,q=i%N;A[r*N+N-1-q]=c}};
+const draw=()=>{const s=cv.width=cv.height=Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,2)),z=s/N;x.fillStyle='#fff';x.fillRect(0,0,s,s);for(let i=0;i<A.length;i++){const a=i%N*z,b=(i/N|0)*z;if(A[i]){x.fillStyle=A[i];x.fillRect(a,b,z+.5,z+.5)}else if((i%N+(i/N|0))%2){x.fillStyle='#eaf3fa';x.fillRect(a,b,z+.5,z+.5)}}x.strokeStyle='#04203a22';x.lineWidth=1;x.beginPath();for(let k=1;k<N;k++){x.moveTo(k*z,0);x.lineTo(k*z,s);x.moveTo(0,k*z);x.lineTo(s,k*z)}x.stroke()};
+const keep=()=>{U.push(JSON.stringify([N,A]));if(U.length>60)U.shift()},note=t=>$('ms').textContent=t,auto=()=>CCX.set('ccx-draw',[N,A]);
+const at=e=>{const r=cv.getBoundingClientRect(),a=Math.floor((e.clientX-r.left)/r.width*N),b=Math.floor((e.clientY-r.top)/r.height*N);return a<0||b<0||a>=N||b>=N?-1:b*N+a};
+const line=(p,q,c)=>{let a=p%N,b=p/N|0;const c2=q%N,d=q/N|0,n=Math.max(Math.abs(c2-a),Math.abs(d-b));for(let k=0;k<=n;k++)put(Math.round(b+(d-b)*(n?k/n:0))*N+Math.round(a+(c2-a)*(n?k/n:0)),c)};
+const flood=(i,c)=>{const f=A[i];if(f===c)return;const s=[i];while(s.length){const k=s.pop();if(A[k]!==f)continue;put(k,c);const r=k/N|0,q=k%N;if(q)s.push(k-1);if(q<N-1)s.push(k+1);if(r)s.push(k-N);if(r<N-1)s.push(k+N)}};
+const done=()=>{draw();auto();if(A[0]&&A.every(c=>c===A[0]))CCX.secret('paint')};
+cv.onpointerdown=e=>{const i=at(e);if(i<0)return;e.preventDefault();keep();try{cv.setPointerCapture(e.pointerId)}catch{}if(tool=='fill'){flood(i,col);done();return}down=true;last=i;put(i,tool=='rub'?'':col);draw()};cv.onpointermove=e=>{if(!down)return;const i=at(e);if(i<0||i===last)return;line(last,i,tool=='rub'?'':col);last=i;draw()};cv.onpointerup=cv.onpointercancel=()=>{if(down){down=false;done()}};
+const pal=()=>{$('pal').innerHTML=COL.map(c=>`<button style="background:${c}" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c==col}"></button>`).join('')+`<input type="color" id="own" value="${col}" aria-label="Pick your own colour">`;$('own').oninput=e=>{col=e.target.value;[...$('pal').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==col))}};pal();
+$('pal').onclick=e=>{if(e.target.dataset.c){col=e.target.dataset.c;if(tool=='rub')setT('pen');pal()}};
+const setT=t=>{tool=t;document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t))};$('tls').onclick=e=>{if(e.target.dataset.t)setT(e.target.dataset.t)};
+$('mir').onclick=()=>{mir=!mir;$('mir').setAttribute('aria-pressed',mir)};const undo=()=>{const u=U.pop();if(u){[N,A]=JSON.parse(u);$('sz').value=N;draw();auto()}};$('un').onclick=undo;addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='z'){e.preventDefault();undo()}});
+$('clr').onclick=()=>{keep();A=Array(N*N).fill('');draw();auto()};$('sz').onchange=()=>{keep();const n=+$('sz').value,B=Array(n*n).fill('');for(let i=0;i<n*n;i++){const r=i/n|0,q=i%n;B[i]=r<N&&q<N?A[r*N+q]:''}N=n;A=B;draw();auto()};
+const empty=()=>{if(A.some(c=>c))return false;note('Draw something first.');return true};
+const gal=()=>{$('gal').replaceChildren(...G.map((g,k)=>{const n=Math.sqrt(g.length),c=document.createElement('canvas'),b=document.createElement('button');c.width=c.height=n;const y=c.getContext('2d');g.forEach((q,i)=>{if(q){y.fillStyle=q;y.fillRect(i%n,i/n|0,1,1)}});b.setAttribute('aria-label','Open drawing '+(k+1));b.append(c);b.onclick=()=>{keep();N=n;A=[...g];$('sz').value=n;draw();auto()};return b}))};gal();
+$('sv').onclick=()=>{if(empty())return;G.unshift([...A]);G=G.slice(0,18);CCX.set('ccx-art',G);gal();note('Saved.');CCX.stamp('pixel')};
+$('pt').onclick=()=>{if(empty())return;const p=CCX.pet();p.k='mine';p.art=[...A];p.n=p.n||'Pixel';p.out=true;CCX.set('ccx-pet',p);CCX.petShow();CCX.stamp('pet');note('Look down! Your drawing is alive. Visit Pets to name it.')};
+$('cs').onclick=()=>{if(empty())return;const s=A.map((c,i)=>c?`${(i%N+1)*10}px ${((i/N|0)+1)*10}px ${c}`:'').filter(Boolean).join(',\n    ');navigator.clipboard.writeText(`.pixel-art {\n  width: 10px;\n  height: 10px;\n  margin: 0 ${N*10}px ${N*10}px 0;\n  box-shadow:\n    ${s};\n}`).then(()=>note('Copied. Paste it in the Code Lab with <div class="pixel-art"></div>.'),()=>note('Your browser blocked copying.'))};
+$('ex').innerHTML=Object.keys(EX).map(k=>`<button>${k}</button>`).join('');$('ex').onclick=e=>{const s=EX[e.target.textContent];if(!s)return;keep();N=16;$('sz').value=16;A=s.split('|').flatMap(r=>[...r.slice(0,16).padEnd(16,'.')].map(c=>D[c]||''));draw();auto()};
+const sv=CCX.get('ccx-draw');if(sv&&sv[1]?.length===sv[0]**2&&sv[1].some(Boolean)){[N,A]=sv;$('sz').value=N}else A=EX.Heart.split('|').flatMap(r=>[...r.slice(0,16).padEnd(16,'.')].map(c=>D[c]||''));addEventListener('resize',draw);draw();
+window.PIX={get A(){return A}};
+}</script></body></html>
