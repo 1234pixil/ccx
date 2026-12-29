@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CCX Galaxy</title>
+<meta name="claude:search" content="A space flying game that works as a menu. Visitors steer a rocket between planets, each one a Code Creators X game or tool, collect 30 stars and land to play. Dark space with colourful picture planets. An explorable map or interactive portfolio.">
+<meta name="description" content="A space flying game that works as a menu. Visitors steer a rocket between planets, each one a Code Creators X game or tool, collect 30 stars and land to play. Dark space with colourful picture planets. An explorable map or interactive portfolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head><body data-nopet>
+<style>
+html,body{height:100%;overflow:hidden}body{background:#06082a;user-select:none;-webkit-user-select:none}#c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+.hud{position:fixed;z-index:5}.tl{left:14px;top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tl a,.tl button{min-height:46px;border:0;border-radius:13px;padding:4px 20px;display:inline-flex;align-items:center;font:800 17px Nunito,sans-serif;text-decoration:none;cursor:pointer;background:#ff2f86;color:#fff}.tl button{background:#fff;color:#050823}.tl b{font:800 22px "Baloo 2",sans-serif;background:#050823cc;border-radius:13px;padding:7px 16px}
+#map{position:fixed;right:14px;top:14px;width:190px;height:132px;border-radius:16px;background:#050823cc;z-index:5}
+#card{left:50%;bottom:20px;transform:translateX(-50%);width:min(460px,calc(100vw - 28px));background:#fff;color:#050823;border-radius:22px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}#card h1{font-size:28px}#card p{font-size:16px;line-height:1.35}#card .btn{grid-row:1/3;grid-column:2;background:#1231a8;color:#fff;box-shadow:0 5px 0 #07135a}
+#tip{left:50%;bottom:26px;transform:translateX(-50%);background:#050823cc;border-radius:16px;padding:12px 20px;font-weight:700;text-align:center;width:max-content;max-width:calc(100vw - 28px)}
+@media(max-width:900px){#card,#tip{bottom:92px}}
+@media(max-width:680px){#map{width:112px;height:78px}#card{padding:14px 16px}#card h1{font-size:23px}#card p{font-size:15px}.tl{max-width:62vw;gap:8px}.tl a,.tl button{padding:4px 14px;font-size:16px}.tl b{font-size:18px;padding:6px 12px}}
+</style>
+<canvas id="c" role="img" aria-label="Space with planets. For a plain list, open the Projects page."></canvas><canvas id="map" aria-hidden="true"></canvas>
+<div class="hud tl"><a href="index.html">Exit</a><button id="snd">Sound on</button><b id="sc"></b></div>
+<div class="hud" id="tip">Hold the mouse or your finger where you want to fly. Arrow keys work too.</div>
+<div class="hud" id="card" hidden><h1 id="cn"></h1><p id="cd"></p><a class="btn" id="cg">Land</a></div>
+<script src="projects.js"></script><script src="site.js"></script>
+<script>{
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),mp=$('map'),mx=mp.getContext('2d'),W=5200,H=3800,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let w,h,d;const size=()=>{d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;mp.width=mp.clientWidth*d;mp.height=mp.clientHeight*d};size();addEventListener('resize',size);
+const rnd=(s=>()=>{s=(s*16807)%2147483647;return s/2147483647})(20261228);
+const RC=['#ff9a0a','#ff2f86','#1fb0ff','#27c04d','#c08bff','#ffe14a'];
+// planets sit on a spiral, so none overlap. New projects in projects.js become planets by themselves.
+const PL=PROJECTS.filter(p=>p.u!='galaxy.html').map((p,i)=>{const a=i*2.39996+.6,r=430+Math.sqrt(i)*375,o={p,x:Math.max(260,Math.min(W-260,W/2+Math.cos(a)*r*1.05)),y:Math.max(260,Math.min(H-300,H/2+Math.sin(a)*r*.72)),r:p.k=='Tool'?84:p.top||i<3?138:112,col:RC[i%6],ring:i%3==0};
+ const s=o.r*2+90,k=document.createElement('canvas');k.width=k.height=s*1.5;o.art=k;o.s=s;const g=k.getContext('2d');g.scale(1.5,1.5);g.translate(s/2,s/2);
+ const paint=im=>{g.clearRect(-s/2,-s/2,s,s);const R=o.r;if(o.ring){g.strokeStyle=o.col;g.lineWidth=11;g.beginPath();g.ellipse(0,0,R+36,R*.32,-.35,Math.PI,Math.PI*2);g.stroke()}
+  g.save();g.beginPath();g.arc(0,0,R,0,7);g.fillStyle=o.col;g.fill();g.clip();if(im){const z=R*2,iw=z*im.width/im.height;g.drawImage(im,-iw/2,-R,iw,z)}
+  g.beginPath();g.arc(-R*.38,-R*.38,R*1.36,0,Math.PI*2);g.arc(0,0,R*2,0,Math.PI*2,true);g.fillStyle='#05082388';g.fill('evenodd');g.restore();g.lineWidth=6;g.strokeStyle=o.col;g.beginPath();g.arc(0,0,R-3,0,7);g.stroke();
+  if(o.ring){g.lineWidth=11;g.beginPath();g.ellipse(0,0,R+36,R*.32,-.35,0,Math.PI);g.stroke()}};paint();
+ if(p.img){const im=new Image();im.onload=()=>paint(im);im.src=p.img}return o});
+const HO={x:W-190,y:H-190};let warp=0;const got=new Set(CCX.get('ccx-stars',[])),landed=new Set(CCX.get('ccx-landed',[])),ST=[];for(let k=0;ST.length<30&&k<4000;k++){const s={x:160+rnd()*(W-320),y:160+rnd()*(H-320),i:ST.length};if(Math.hypot(s.x-HO.x,s.y-HO.y)>480&&PL.every(p=>Math.hypot(p.x-s.x,p.y-s.y)>p.r+60)&&ST.every(p=>Math.hypot(p.x-s.x,p.y-s.y)>260)&&Math.hypot(s.x-W/2,s.y-H/2)>200)ST.push(s)}
+const DUST=[[.25,130,1.4],[.5,110,2],[.8,60,3]].map(([k,n,r])=>({k,r,a:Array.from({length:n},()=>[rnd()*1600,rnd()*1600])}));
+const NEB=[['#7a35ea',.2,.25,900],['#1231a8',.7,.3,1100],['#c01440',.82,.8,800],['#0a6f94',.25,.8,950]];
+const sv=CCX.get('ccx-pos'),s=sv&&sv.x>0&&sv.x<W&&sv.y>0&&sv.y<H?{x:sv.x,y:sv.y,a:+sv.a||0,vx:0,vy:0}:{x:W/2,y:H/2,vx:0,vy:0,a:-Math.PI/2};const cam={x:s.x,y:s.y},key={},ptr={on:false,x:0,y:0};let near=null,parts=[],flown=0,last=performance.now(),t=0;
+const keep=()=>CCX.set('ccx-pos',{x:s.x,y:s.y,a:s.a}),col=CCX.pass().c,score=()=>$('sc').textContent=`${got.size}/30 stars`;score();
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(/^arrow/.test(k))e.preventDefault();key[k]=1;if(k=='enter'&&near&&!/^(A|BUTTON)$/.test(e.target.tagName))$('cg').click()});addEventListener('keyup',e=>key[e.key.toLowerCase()]=0);addEventListener('blur',()=>{for(const k in key)key[k]=0;ptr.on=false});
+c.onpointerdown=e=>{ptr.on=true;ptr.x=e.clientX;ptr.y=e.clientY;try{c.setPointerCapture(e.pointerId)}catch{}};c.onpointermove=e=>{ptr.x=e.clientX;ptr.y=e.clientY};c.onpointerup=c.onpointercancel=()=>ptr.on=false;
+$('cg').onclick=()=>{if(near){landed.add(near.p.n);CCX.set('ccx-landed',[...landed]);if(landed.size>2)CCX.stamp('land');keep()}};
+$('snd').onclick=()=>{CCX.mute=!CCX.mute;$('snd').textContent=CCX.mute?'Sound off':'Sound on'};
+const rocket=new Path2D('M0 -34C14 -20 17 6 11 24H-11C-17 6 -14 -20 0 -34Z'),fin=new Path2D('M-12 4L-26 26L-11 21ZM12 4L26 26L11 21Z'),nose=new Path2D('M0 -34C6 -28 10 -20 12 -12H-12C-10 -20 -6 -28 0 -34Z'),star=new Path2D('M0 -16L4.6 -5.4L16 -4.6L7.4 3L10 14L0 8L-10 14L-7.4 3L-16 -4.6L-4.6 -5.4Z');
+const zoom=()=>Math.max(.62,Math.min(1,w/1100));
+function step(dt){let ax=(key.arrowright||key.d?1:0)-(key.arrowleft||key.a?1:0),ay=(key.arrowdown||key.s?1:0)-(key.arrowup||key.w?1:0);const z=zoom();if(ptr.on){const dx=(ptr.x-w/2)/z+cam.x-s.x,dy=(ptr.y-h/2)/z+cam.y-s.y,l=Math.hypot(dx,dy);if(l>24){ax=dx/l;ay=dy/l}}const l=Math.hypot(ax,ay);
+ if(l>0){ax/=l;ay/=l;s.vx+=ax*1250*dt;s.vy+=ay*1250*dt;let q=Math.atan2(ay,ax)-s.a;q=Math.atan2(Math.sin(q),Math.cos(q));s.a+=q*Math.min(1,dt*9);if(!calm&&parts.length<90)parts.push({x:s.x-Math.cos(s.a)*28,y:s.y-Math.sin(s.a)*28,vx:-Math.cos(s.a)*130+(Math.random()-.5)*70,vy:-Math.sin(s.a)*130+(Math.random()-.5)*70,l:.55})}
+ const f=Math.exp(-dt*1.9);s.vx*=f;s.vy*=f;s.x+=s.vx*dt;s.y+=s.vy*dt;flown+=Math.hypot(s.vx,s.vy)*dt;if(flown>500)$('tip').hidden=true;if(s.x<60||s.x>W-60){s.vx*=-.6;s.x=Math.max(60,Math.min(W-60,s.x))}if(s.y<60||s.y>H-60){s.vy*=-.6;s.y=Math.max(60,Math.min(H-60,s.y))}
+ parts=parts.filter(p=>(p.l-=dt)>0);for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt}
+ for(const o of ST)if(!got.has(o.i)&&Math.hypot(o.x-s.x,o.y-s.y)<52){got.add(o.i);CCX.set('ccx-stars',[...got]);score();CCX.tone(660,90);setTimeout(()=>CCX.tone(990,160),80);if(got.size>=30)CCX.stamp('stars')}
+ {const hx=HO.x-s.x,hy=HO.y-s.y,l=Math.hypot(hx,hy);if(l<420&&l>1){s.vx+=hx/l*(520-l)*3*dt;s.vy+=hy/l*(520-l)*3*dt}if(l<46){s.x=300;s.y=300;s.vx=600;s.vy=450;cam.x=s.x;cam.y=s.y;warp=1;CCX.tone(900,700,'sine',.06,80);CCX.secret('hole')}}warp=Math.max(0,warp-dt*1.4);let n=null,b=1e9;for(const o of PL){const q=Math.hypot(o.x-s.x,o.y-s.y)-o.r;if(q<80&&q<b){b=q;n=o}}if(n!==near){near=n;$('card').hidden=!n;if(n){$('tip').hidden=true;$('cn').textContent=n.p.n;$('cd').textContent=n.p.d;$('cg').href=link(n.p);CCX.tone(330,100,'triangle')}}
+ const e=1-Math.exp(-dt*5);cam.x+=(s.x+s.vx*.22-cam.x)*e;cam.y+=(s.y+s.vy*.22-cam.y)*e}
+function draw(){x.setTransform(d,0,0,d,0,0);x.fillStyle='#06082a';x.fillRect(0,0,w,h);
+ for(const[k,a,b,r]of NEB){const nx=(a*W-cam.x)*.6+w/2,ny=(b*H-cam.y)*.6+h/2;if(nx+r<0||nx-r>w||ny+r<0||ny-r>h)continue;const g=x.createRadialGradient(nx,ny,0,nx,ny,r);g.addColorStop(0,k+'77');g.addColorStop(1,k+'00');x.fillStyle=g;x.fillRect(nx-r,ny-r,r*2,r*2)}
+ x.fillStyle='#fff';for(const L of DUST)for(const[a,b]of L.a)for(let ox=((a-cam.x*L.k)%1600+1600)%1600;ox<w;ox+=1600)for(let oy=((b-cam.y*L.k)%1600+1600)%1600;oy<h;oy+=1600)x.fillRect(ox,oy,L.r,L.r);
+ const z=zoom();x.translate(w/2,h/2);x.scale(z,z);x.translate(-cam.x,-cam.y);const vw=w/2/z,vh=h/2/z;x.strokeStyle='#ffffff55';x.setLineDash([18,18]);x.lineWidth=4;x.strokeRect(20,20,W-40,H-40);x.setLineDash([]);
+ x.textAlign='center';for(const o of PL){if(Math.abs(o.x-cam.x)>vw+260||Math.abs(o.y-cam.y)>vh+260)continue;const by=calm?0:Math.sin(t*.8+o.x)*7;if(o===near){x.strokeStyle='#fff';x.lineWidth=6;x.beginPath();x.arc(o.x,o.y+by,o.r+14,0,7);x.stroke()}x.drawImage(o.art,o.x-o.s/2,o.y-o.s/2+by,o.s,o.s);x.font='800 26px "Baloo 2",sans-serif';x.lineWidth=7;x.strokeStyle='#06082a';x.lineJoin='round';x.strokeText(o.p.n,o.x,o.y+o.r+46);x.fillStyle=landed.has(o.p.n)?'#ffe14a':'#fff';x.fillText(o.p.n,o.x,o.y+o.r+46)}
+ if(Math.abs(HO.x-cam.x)<vw+200&&Math.abs(HO.y-cam.y)<vh+200){for(let k=5;k>0;k--){x.strokeStyle=['#7a35ea','#a45bff','#ff2f86','#ff9a0a','#ffe14a'][k-1]+'aa';x.lineWidth=9;x.beginPath();x.ellipse(HO.x,HO.y,40+k*17,(40+k*17)*.72,(calm?0:t*(1.6-k*.2))+k,0,5);x.stroke()}x.fillStyle='#000';x.beginPath();x.arc(HO.x,HO.y,44,0,7);x.fill()}
+ for(const o of ST){if(got.has(o.i)||Math.abs(o.x-cam.x)>vw+30||Math.abs(o.y-cam.y)>vh+30)continue;x.save();x.translate(o.x,o.y);x.rotate(calm?0:t+o.i);const k=1.35+(calm?0:Math.sin(t*4+o.i)*.15);x.scale(k,k);x.fillStyle='#ffe14a';x.fill(star);x.restore()}
+ for(const p of parts){x.globalAlpha=p.l/.55;x.fillStyle=p.l>.3?'#ffe14a':'#ff6a1f';x.beginPath();x.arc(p.x,p.y,4+p.l*9,0,7);x.fill()}x.globalAlpha=1;
+ x.save();x.translate(s.x,s.y);x.rotate(s.a+Math.PI/2);x.scale(1.25,1.25);x.fillStyle=col;x.fill(fin);x.fillStyle='#fff';x.fill(rocket);x.fillStyle=col;x.fill(nose);x.fillStyle='#1231a8';x.beginPath();x.arc(0,-2,7,0,7);x.fill();x.fillStyle='#7fd0ff';x.beginPath();x.arc(0,-2,4.2,0,7);x.fill();x.restore();
+ if(warp){x.setTransform(d,0,0,d,0,0);x.globalAlpha=calm?warp*.3:warp;x.fillStyle='#fff';x.fillRect(0,0,w,h);x.globalAlpha=1}
+ const kx=mp.width/W,ky=mp.height/H;mx.clearRect(0,0,mp.width,mp.height);for(const o of PL){mx.fillStyle=landed.has(o.p.n)?'#ffe14a':o.col;mx.beginPath();mx.arc(o.x*kx,o.y*ky,3.6*d,0,7);mx.fill()}mx.fillStyle='#fffc';for(const o of ST)if(!got.has(o.i))mx.fillRect(o.x*kx-d,o.y*ky-d,2*d,2*d);mx.fillStyle='#fff';mx.beginPath();mx.arc(s.x*kx,s.y*ky,5*d,0,7);mx.fill()}
+let sp=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1e3);last=n;t+=dt;step(dt);draw();if((sp+=dt)>3){sp=0;keep()}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+window.GALAXY={HO,s,PL,ST,got};
+}</script></body></html>
