@@ -4,7 +4,7 @@
 <meta name="claude:search" content="A step sequencer for making music. Visitors fill squares on a 16 step grid for drums, bass and notes, change the speed, watch four characters dance and share tunes with a code. Deep purple and pink. A drum machine or beat maker.">
 <meta name="description" content="A step sequencer for making music. Visitors fill squares on a 16 step grid for drums, bass and notes, change the speed, watch four characters dance and share tunes with a code. Deep purple and pink. A drum machine or beat maker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="logo.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1531c4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="site.css">
 </head><body>
@@ -16,7 +16,7 @@ body{background:#2a0a5e}.st{padding:0 max(14px,calc((100vw - 1160px)/2),2vw) 100
 .sh{background:#3b1580;border-radius:22px;padding:18px 20px;display:grid;gap:12px}.sh input{min-height:48px;border:0;border-radius:12px;padding:6px 14px;font:700 16px ui-monospace,Menlo,Consolas,monospace;width:100%;background:#fff;color:#2a0a5e}
 @media(max-width:600px){.bandm{height:150px}.bandm svg{height:104px}}
 </style>
-<nav class="main" aria-label="Main"><a href="index.html" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="levels.html" aria-current=page>Levels</a><a href="codewars/index.html">Code Wars</a><a href="lab.html">Code Lab</a><a href="codey.html">Codey</a><a href="passport.html">Passport</a><a href="vault.html">Vault</a><a href="index.html#join">Join</a></nav><div class="hdr"><h1>Beat Lab</h1><p>Tap squares to add sounds, then press play.</p></div>
+<nav class="main" aria-label="Main"><a href="index.html" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="arcade.html">Arcade</a><a href="levels.html" aria-current=page>Levels</a><a href="codewars/index.html">Code Wars</a><a href="lab.html">Code Lab</a><a href="codey.html">Codey</a><a href="passport.html">Passport</a><a href="vault.html">Vault</a><a href="index.html#join">Join</a></nav><div class="hdr"><h1>Beat Lab</h1><p>Tap squares to add sounds, then press play.</p></div>
 <main class="st"><div class="bandm" id="bn" aria-hidden="true"></div>
 <div class="ctl"><button class="o" id="pl">Play</button><label>Speed <input type="range" id="bp" min="70" max="180" value="116"></label><button id="cl">Clear</button><button id="rn">Surprise me</button><select id="ps" aria-label="Load a tune"></select></div>
 <div id="gr" role="group" aria-label="Beat grid"></div>
