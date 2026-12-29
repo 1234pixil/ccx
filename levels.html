@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CCX website levels</title>
+<meta name="claude:search" content="A list of every level the Code Creators X website has reached and what each one added, with a huge moving rainbow number. A changelog or version history page.">
+<meta name="description" content="A list of every level the Code Creators X website has reached and what each one added, with a huge moving rainbow number. A changelog or version history page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<style>
+.lv1{display:grid;justify-items:center;text-align:center;padding:10px 20px 60px;gap:6px}.lv1 h1{font-size:clamp(34px,5vw,52px)}#big{border:0;cursor:pointer;font:800 clamp(190px,36vw,380px)/.85 "Baloo 2",sans-serif;padding:10px 40px 0;background:linear-gradient(90deg,#ff2f4f,#ff9a0a,#ffe14a,#27c04d,#1fb0ff,#7a35ea,#ff2f86,#ff2f4f) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rain 3s linear infinite}
+#ls{list-style:none;margin:0;padding:0;display:grid;gap:18px}#ls li{border-radius:24px;padding:26px 28px;display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px 26px;align-items:center}#ls i{font:800 84px/1 "Baloo 2",sans-serif;text-align:center}#ls h2{font-size:32px;margin-bottom:6px}#ls .btn{background:#fff;color:#050823;box-shadow:0 6px 0 #0005}@media(max-width:700px){#ls li{grid-template-columns:54px minmax(0,1fr);padding:22px 20px;gap:12px 16px}#ls i{font-size:60px}#ls .btn{grid-column:2;justify-self:start}}
+.nx{background:var(--or);color:#1d0d00}.nx p{font-size:19px;margin:10px 0 22px}.nx .btn{background:#1231a8;color:#fff;box-shadow:0 6px 0 #07135a}
+</style>
+<header><nav class="main" aria-label="Main"><a href="index.html" aria-label="Code Creators X home"><img src="logo.png" alt="Code Creators X logo"></a><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="levels.html" aria-current=page>Levels</a><a href="codewars/index.html">Code Wars</a><a href="lab.html">Code Lab</a><a href="codey.html">Codey</a><a href="passport.html">Passport</a><a href="vault.html">Vault</a><a href="index.html#join">Join</a></nav><div class="lv1"><h1>This website is on level</h1><button id="big"></button><p>Every big upgrade takes it up a level.</p></div></header>
+<main><section class="band" style="padding-top:20px"><ol id="ls" reversed></ol></section>
+<section class="band nx"><h2>What should the next level be?</h2><p>Tell the CCX Team in the server. The best idea could be the next upgrade.</p><a class="btn" href="index.html#join">Suggest it in the server</a></section></main>
+<footer class="band"><b>We code. We create. We build. We rise.</b><span>Website and projects by the CCX Team. Code Creators X is not run by Discord. For ages 13 and over.</span><span><a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy policy</a></span></footer>
+<script src="site.js"></script>
+<script>{
+const b=document.getElementById('big');b.textContent=LEVELS.length;b.setAttribute('aria-label','Level '+LEVELS.length);let t=0;b.onclick=()=>{CCX.tone(300+t*90,90);if(++t==5){CCX.secret('ccx')}};
+const C=['#1531c4','#168a3a','#7a35ea','#c01440','#0a6fa8','#b01d64','#0a6f4a','#8a5a00','#b3265c','#5e4a12'];
+document.getElementById('ls').innerHTML=LEVELS.map((l,i)=>`<li style="background:${C[i%10]}"><i>${i+1}</i><div><h2>${l.n}</h2><p>${l.d}</p></div><a class="btn" href="${l.u}">${l.b}</a></li>`).reverse().join('');
+}</script></body></html>
