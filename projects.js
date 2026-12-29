@@ -10,6 +10,12 @@ const GC='games/';
 const PROJECTS=[
  {n:"Pip's Pixel Rush",k:'Game',top:1,d:'A pixel-art rhythm platformer with 14 levels timed to the beat, a practice mode and a level editor.',u:'rush/index.html',img:'img/rush.jpg'},
  {n:'CCX Code Wars',k:'Game',d:'Made by Galibriix. Solve 12 HTML, CSS and JavaScript challenges, earn XP and climb to CCX Grandmaster.',u:'codewars/index.html',img:'img/codewars.jpg'},
+ {n:'CCX Galaxy',k:'Game',d:'Fly a rocket between planets, collect 30 stars and land on any project.',u:'galaxy.html',img:'img/galaxy.jpg'},
+ {n:'Bug Boss',k:'Game',d:'Answer coding questions to zap a giant bug before it eats your code.',u:'boss.html',img:'img/boss.jpg'},
+ {n:'Typing Race',k:'Game',d:'Type real code to race your rocket against three rivals.',u:'type.html',img:'img/type.jpg'},
+ {n:'Daily Bug Hunt',k:'Game',d:'Find the broken line in three bits of code, new every day.',u:'daily.html',img:'img/daily.jpg'},
+ {n:'Pixel Studio',k:'Tool',d:'Draw pixel art, copy it as CSS or bring it to life as a pet.',u:'pixel.html',img:'img/pixel.jpg'},
+ {n:'Beat Lab',k:'Tool',d:'Make a tune by filling in squares, then share it with a code.',u:'beats.html',img:'img/beats.jpg'},
  {n:'Codey',k:'Bot',d:'The bot that looks after the CCX server, made by The Void Adventurer. Moderation, games, levels and coding help.',u:'codey.html',img:'img/codey.jpg'},
  {n:'Codey practice server',k:'Tool',d:'Test every Codey command in a practice chat, with pretend members and channels. No sign-in needed.',u:'codey-test.html',img:'img/codey-test.jpg'},
  {n:'Prism Rush',k:'Game',top:1,d:'Dodge the red, grab the gold, and catch a violet core to smash through anything.',u:GC+'prism-rush.html',img:'img/prism-rush.jpg'},
@@ -37,4 +43,4 @@ const PROJECTS=[
 
 // Projects open in play.html, which has the Exit button. Code Wars and Codey have their own way back.
 const slug=p=>p.n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const link=p=>/^(codewars|codey|http)/.test(p.u)?p.u:'play.html#'+slug(p);
+const link=p=>/^(codewars|codey|http|galaxy|boss|pixel|beats|type|daily)/.test(p.u)?p.u:'play.html#'+slug(p);
