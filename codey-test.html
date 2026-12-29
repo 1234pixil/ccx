@@ -36,13 +36,14 @@ dialog{border:0;border-radius:20px;padding:24px;width:min(460px,calc(100vw - 32p
 @media(max-width:680px){#app{grid-template-columns:1fr}#side{display:none}.barx p{display:none}.barx{gap:8px;padding:6px 10px}.barx a,.barx button{padding:4px 12px}.barx h1{font-size:16px}.barx #reset{font-size:14px}#log{padding:10px 8px}#box{padding:0 8px 8px}.m{grid-template-columns:36px minmax(0,1fr);gap:9px;padding:7px 4px}.m>img{width:36px;height:36px}.cmp select{max-width:92px}#mobch{display:block!important}.em .f.in{grid-column:span 3}}
 @media(max-width:680px){.lg{display:none}}
 #mobch{display:none;margin:8px 8px 0;min-height:44px;border-radius:10px;border:0;background:#0b1c86;color:#fff;padding:0 10px}
-</style></head><body>
+</style></head><body data-nobox>
 <header class="barx"><a href="codey.html">Exit</a><div><h1>Codey practice<span class="lg"> server</span></h1><p>Made by CCX for testing. This isn't Discord, the members are pretend, and your messages stay in your browser.</p></div><button id="lists">Commands</button><button id="reset">Start over</button></header>
 <div id="app"><aside id="side"><h2>Channels</h2><div id="chs"></div><div id="mem"></div></aside>
 <main id="mid"><select id="mobch" aria-label="Channel"></select><div id="log" role="log" aria-label="Messages"><p class="note" id="wait">Waking Codey up…</p></div>
 <div id="box"><div id="sug" role="listbox" hidden></div><form id="form" hidden></form><form class="cmp" id="cmp"><select id="as" aria-label="Who you are"></select><input id="in" autocomplete="off" placeholder="Type / for commands" aria-label="Message"><button>Send</button></form></div></main>
 <aside id="cat" aria-label="All commands"><input id="q" type="search" placeholder="Search every command" aria-label="Search commands"><div id="cl"></div></aside></div>
 <dialog id="dlg"></dialog>
+<script src="site.js"></script>
 <script src="critters.js"></script>
 <script src="codey-test.js"></script>
 <script>{
@@ -98,7 +99,7 @@ ALL.forEach(c=>c.t='/'+c.n+(c.s?' '+c.s:''));
 const catalog=()=>{const v=$('q').value.trim().toLowerCase().replace(/^\//,''),G={};for(const c of ALL)if((c.t+' '+c.d+' '+c.c).toLowerCase().includes(v))(G[c.c]||=[]).push(c);
  $('cl').replaceChildren(...Object.entries(G).map(([k,L])=>{const d=el('details');d.open=!!v;const s=el('summary','',k+' ');s.append(el('small','',L.length));d.append(s);const fill=()=>{if(d.children.length<2)d.append(...L.map(c=>{const b=el('button','',c.t);b.append(el('small','',c.d));b.onclick=()=>{$('cat').classList.remove('on');pick(c)};return b}))};if(v)fill();else d.ontoggle=fill;return d}));if(!$('cl').children.length)$('cl').append(el('p','note','No command matches that.'))};
 $('q').oninput=catalog;
-const run=(c,v)=>{$('form').hidden=true;$('in').value='';hide();if(ch.type==2||ch.type==4)go(T.general);T.run(ch,c.n,c.s,v).finally(side)};
+const run=(c,v)=>{$('form').hidden=true;$('in').value='';hide();if(ch.type==2||ch.type==4)go(T.general);T.run(ch,c.n,c.s,v).finally(side);CCX.stamp('codey')};
 function pick(c){hide();$('in').value='';if(!c.o.length)return run(c,{});const f=$('form');f.replaceChildren(el('h3','',c.t),el('p','',c.d));const g=el('div','gr'),I={};
  for(const o of c.o){const l=el('label','',o.name+(o.required?'':' (optional)'));let i;const S=L=>{i=el('select');if(!o.required)i.append(new Option('Leave empty',''));for(const[t,v]of L)i.append(new Option(t,v))};
   if(o.choices)S(o.choices.map(x=>[x.name,x.value]));else if(o.type==5)S([['Yes','true'],['No','false']]);else if(o.type==6)S([...T.members.values()].sort((a,b)=>(a.id==T.you.id||a.user.bot)-(b.id==T.you.id||b.user.bot)).map(m=>[m.displayName,m.id]));else if(o.type==8)S([...T.roles.values()].filter(r=>r.position&&r.name!='Codey').map(r=>[r.name,r.id]));else if(o.type==7)S([...T.channels.values()].filter(x=>!o.channel_types?.length||o.channel_types.includes(x.type)).map(x=>['#'+x.name,x.id]));
